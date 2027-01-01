@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.2.3",
+    "date": "Jan 1, 2027",
+    "changes": [
+      "Moved home actions into a floating menu and added a More games shelf",
+      "Removed Pass & play and the unused leaderboard screen",
+      "Added email reporting with device details and updated creator information",
+      "Improved square QR scanning, full-resolution capture, and supported manual camera focus",
+      "Simplified LAN setup and added host player management with disconnect detection",
+      "Changed in-game Arrange to automatic sorting by color or number"
+    ]
+  },
+  {
     "version": "1.2.2",
     "date": "Jan 1, 2027",
     "changes": [

@@ -153,11 +153,16 @@
     }
   }
 
-  async function startScanner(video, onCode, onError) {
+  async function startScanner(video, onCode, onError, focusControl) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS. You can paste a room QR code instead.');
     await loadScript(QR_SCANNER);
     if (typeof window.jsQR !== 'function') throw new Error('The QR scanner did not initialize.');
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    });
+    const track = stream.getVideoTracks()[0];
+    let focusTimer;
     try {
       video.srcObject = stream;
       await video.play();
@@ -166,24 +171,65 @@
       video.srcObject = null;
       throw error;
     }
+    if (focusControl) {
+      focusControl.hidden = false;
+      let capabilities = {};
+      try { capabilities = track.getCapabilities?.() || {}; }
+      catch (error) { console.warn('Camera focus capabilities are unavailable.', error); }
+      const modes = Array.isArray(capabilities.focusMode) ? capabilities.focusMode : [];
+      const range = capabilities.focusDistance;
+      if (modes.includes('manual') && range && Number.isFinite(range.min) && Number.isFinite(range.max)) {
+        const current = track.getSettings?.().focusDistance;
+        const initial = Number.isFinite(current) ? current : (range.min + range.max) / 2;
+        focusControl.innerHTML = `<label for="focusRange">Manual focus</label> <input id="focusRange" type="range" min="${range.min}" max="${range.max}" step="${range.step||0.1}" value="${initial}"><span id="focusValue">${initial.toFixed(1)}</span><button class="bt" id="autoFocus" type="button">Autofocus</button>`;
+        const slider = focusControl.querySelector('#focusRange');
+        const value = focusControl.querySelector('#focusValue');
+        const setFocus = async options => {
+          try { await track.applyConstraints({ advanced: [options] }); }
+          catch (error) {
+            console.warn('The camera could not apply the requested focus mode.', error);
+            value.textContent = 'focus unavailable';
+          }
+        };
+        slider.oninput = () => {
+          value.textContent = Number(slider.value).toFixed(1);
+          clearTimeout(focusTimer);
+          focusTimer = setTimeout(() => setFocus({ focusMode: 'manual', focusDistance: Number(slider.value) }), 120);
+        };
+        focusControl.querySelector('#autoFocus').onclick = () => {
+          clearTimeout(focusTimer);
+          setFocus({ focusMode: 'continuous' });
+          value.textContent = 'auto';
+        };
+      } else {
+        focusControl.textContent = 'Autofocus is active. Manual focus is not supported by this camera.';
+      }
+      if (modes.includes('continuous')) {
+        try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); }
+        catch (error) { console.warn('Continuous camera focus is unavailable.', error); }
+      }
+    }
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d', { willReadFrequently: true });
     let active = true;
     let frame;
     let busy = false;
+    let lastScan = 0;
     const stop = () => {
       active = false;
       cancelAnimationFrame(frame);
+      clearTimeout(focusTimer);
       stream.getTracks().forEach(track => track.stop());
       video.srcObject = null;
+      if (focusControl) focusControl.hidden = true;
     };
-    const scan = () => {
-      if (!active || busy) return;
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth) {
+    const scan = timestamp => {
+      if (!active) return;
+      if (!busy && timestamp - lastScan >= 200 && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth) {
         busy = true;
-        const scale = Math.min(1, 720 / video.videoWidth);
-        canvas.width = Math.round(video.videoWidth * scale);
-        canvas.height = Math.round(video.videoHeight * scale);
+        lastScan = timestamp;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         try {
           const image = context.getImageData(0, 0, canvas.width, canvas.height);

@@ -1,6 +1,6 @@
 // Raise VERSION (here and in index.html) and add to changelog.json on every release
-const VERSION = '1.2.2', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
-const FILES = ['./', 'index.html', 'lan.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'changelog.json'];
+const VERSION = '1.2.3', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
+const FILES = ['./', 'index.html', 'lan.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'huli-ka-balbon.svg', 'changelog.json'];
 const QR_LIBS = [
   'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
   'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
