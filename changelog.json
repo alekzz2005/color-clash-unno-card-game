@@ -1,0 +1,25 @@
+[
+  {
+    "version": "1.1.0",
+    "date": "Jan 1, 2027",
+    "changes": [
+      "Animated special card symbols (+2, +4, Skip, Reverse, Wild) flying from the discard pile to the target player",
+      "Previous discards and stacked +2/+4 cards now remain visibly stacked on the discard pile",
+      "Added beating heartbeat visual and audio feedback when facing a +2 or +4 stack",
+      "Added pulsing red glow and 1-card warning indicator when a player is down to 1 card",
+      "Quick callouts now appear as speech bubbles pointing to the player who said them",
+      "Center deck now shows remaining undealt cards during dealing, and table layout stays static when revealing your hand",
+      "Added on-device photo Bobblehead avatar customization with Pinoy outfits",
+      "Added PWA offline support, install prompt, and in-app version updates"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "Dec 30, 2026",
+    "changes": [
+      "Initial UNNO Solo vs Bots release with Pinoy barkada house rules",
+      "Interactive gather, shuffle, drag-to-deal, and hand arrangement",
+      "Stacking, UNNO! call & catch mechanics, and Inuman dare mode"
+    ]
+  }
+]
