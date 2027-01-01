@@ -1,9 +1,8 @@
 // Raise VERSION (here and in index.html) and add to changelog.json on every release
-const VERSION = '1.2.5', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
-const FILES = ['./', 'index.html', 'lan.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'huli-ka-balbon.svg', 'changelog.json'];
+const VERSION = '1.2.6', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
+const FILES = ['./', 'index.html', 'lan.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'huli-ka-balbon.svg', 'changelog.json', './vendor/zxing-wasm/LICENSE', './vendor/zxing-wasm/reader/index.js', './vendor/zxing-wasm/reader/zxing_reader.wasm'];
 const QR_LIBS = [
-  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
-  'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'
 ];
 
 self.addEventListener('install', e => {

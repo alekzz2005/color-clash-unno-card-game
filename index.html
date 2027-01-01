@@ -14,7 +14,7 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .bt{height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 6px;font-size:10px;line-height:1;flex-shrink:0;cursor:pointer;text-align:center;border:2px solid var(--ln);border-radius:10px;background:var(--pn);box-shadow:inset -3px -3px #0004,inset 3px 3px #fff4,0 4px #0007;transition:transform .15s,filter .15s}
 .bt:hover{filter:brightness(1.12)}.bt:active{transform:scale(.94)}
 .R{background:var(--R);color:#111}.B{background:var(--B);color:#111}.G{background:var(--G);color:#111}.Y{background:var(--Y);color:#111}.W{background:#222;color:#fff}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.row>.bt{flex:1 1 0;min-width:0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.row>.bt{flex:1 1 0;min-width:0}.row>.bt.kick-compact{flex:0 0 auto;width:auto;min-width:50px;height:34px;padding:0 8px;font-size:8px}
 .col{display:flex;flex-direction:column;gap:8px}.mid{margin:auto 0}.ct{text-align:center}
 .bn{font-size:9px;text-align:center;padding:7px;border:2px solid var(--Y);border-radius:8px}
 .c{width:66px;height:98px;border:4px solid #fff;border-radius:9px;box-shadow:0 0 0 1px #111,0 3px 6px #0006;position:relative;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;text-shadow:2px 2px 0 #111;will-change:transform}
@@ -107,6 +107,8 @@ dialog.sheet>*{margin:8px 0}
 .release{text-align:left;font-size:13px}.release h4{font-family:P;font-size:9px;margin:10px 0 4px;color:var(--Y)}.release ul{padding-left:18px}.release li{margin:4px 0}
 #aiLoad{position:fixed;inset:0;z-index:130;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}
 #aiLoad[hidden]{display:none}
+#qrPhotoLoading{position:fixed;inset:0;z-index:125;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}
+#qrPhotoLoading[hidden]{display:none}
 .ai-spinner{width:34px;height:34px;margin:2px auto 12px;border:4px solid #fff5;border-top-color:var(--Y);border-radius:50%;animation:aiSpin .8s linear infinite}
 @keyframes aiSpin{to{transform:rotate(360deg)}}
 .sw-pick{width:28px;height:28px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;flex:none}
@@ -121,9 +123,10 @@ dialog.sheet>*{margin:8px 0}
 <input type="file" id="qrPhotoIn" accept="image/*" hidden>
 <div class="ph" id="app"></div>
 <div id="toast" class="bx" role="status" hidden></div>
+<div id="qrPhotoLoading" class="ct" role="status" aria-live="polite" aria-busy="false" hidden><div class="bx"><div class="ai-spinner" aria-hidden="true"></div><strong>Scanning QR photo...</strong></div></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.5';
+const VERSION = '1.2.6';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const REPORT_EMAIL = 'binagatanalexander2005@gmail.com';
@@ -689,11 +692,14 @@ function scanScreen(kind){
   photo.onchange=async()=>{
     const file=photo.files?.[0];
     if(!file)return;
+    const loading=$('#qrPhotoLoading');
+    loading.hidden=false;
+    loading.setAttribute('aria-busy','true');
     try{
       const code=await UNNO_LAN.decodeQrImage(file);
       if(at==='lanScan'&&scanKind===kind)processSignal(kind,code);
     }catch(error){toast(`Could not read QR photo: ${error.message||error}`)}
-    finally{photo.value=''}
+    finally{loading.hidden=true;loading.setAttribute('aria-busy','false');photo.value=''}
   };
   UNNO_LAN.startScanner(video,code=>{
     if(NET.stopScanner){NET.stopScanner();NET.stopScanner=null}
@@ -921,7 +927,7 @@ function showKickPlayersDialog(){
   const players=G.p.map((p,i)=>({p,i})).filter(({p,i})=>i>0&&p.netId);
   if(!players.length)return toast('There are no connected players to manage.');
   const d=document.createElement('dialog');d.className='sheet';
-  d.innerHTML=`<h3>Manage players</h3><div class="col">${players.map(({p})=>`<div class="row"><span>${esc(p.k||'Player')} · ${p.connected===false?'Offline':'Connected'}</span><div class="bt R" data-kick-id="${esc(p.netId)}">Kick</div></div>`).join('')}<div class="bt" id="manageDone">Done</div></div>`;
+  d.innerHTML=`<h3>Manage players</h3><div class="col">${players.map(({p})=>`<div class="row"><span>${esc(p.k||'Player')} · ${p.connected===false?'Offline':'Connected'}</span><div class="bt R kick-compact" data-kick-id="${esc(p.netId)}">Kick</div></div>`).join('')}<div class="bt" id="manageDone">Done</div></div>`;
   d.querySelectorAll('[data-kick-id]').forEach(button=>button.onclick=()=>{const id=button.dataset.kickId;d.close();confirmKickPlayer(id)});
   d.querySelector('#manageDone').onclick=()=>d.close();
   d.oncancel=e=>{e.preventDefault();d.close()};d.onclose=()=>d.remove();
@@ -1094,7 +1100,7 @@ function centerDeckHtml(n){
 function lobby(){
   keep();
   const host=NET.role!=='client',network=NET.role==='host';
-  const list=G.p.map((p,i)=>{const kick=network&&i>0&&p.netId?btn('Kick',`kickPlayer:${p.netId}`,'R'):'';return bx(row(playerAvatar(i,3),p.k||nm(i),i===0?ras(F.crown,18,'var(--Y)')+' Host':p.connected===false?'Offline':p.isBot?'Bot':'',kick))}).join('');
+  const list=G.p.map((p,i)=>{const kick=network&&i>0&&p.netId?btn('Kick',`kickPlayer:${p.netId}`,'R kick-compact'):'';return bx(row(playerAvatar(i,3),p.k||nm(i),i===0?ras(F.crown,18,'var(--Y)')+' Host':p.connected===false?'Offline':p.isBot?'Bot':'',kick))}).join('');
   const seatsHtml=[0,...G.seat].map((i,j)=>{
     const[x,y]=spots()[j],movable=i!==0&&host;
     return seat(i,x,y,{note:i?'':`(${network?'host':'bottom'})`,a:movable?`data-m="${i}"`:''}).replace('class="p ','class="p '+(movable?'mv ':''));
@@ -1648,9 +1654,9 @@ function act(a){
     bgm:()=>{flip('bgm');if(!P.bgm)stopBgm();at=='settings'?settings():home()},
     updates:async()=>showSheet(`What's new (v${VERSION})`,await loadChangelog(false)),
     install:installApp,
-    about:()=>showSheet('About the creator',`<p>Created by Alekzz (Alexander Jr. Binagatan)</p><p>Hey! I’m a BSIT student from Cebu Institute of Technology - University (CIT-U) who loves building fun, offline-friendly web and mobile apps, designing UI/UX, and editing videos. I made Huli Ka Balbon so barkadas and families can play anytime, anywhere—even with zero signal. Thanks for playing!</p><div class="col" style="margin-top:10px"><a class="bt B" style="text-decoration:none;color:#111" href="${CREATOR_PORTFOLIO}" target="_blank" rel="noopener noreferrer">Visit Portfolio</a><a class="bt" style="text-decoration:none;color:var(--tx)" href="${CREATOR_FB}" target="_blank" rel="noopener noreferrer">Facebook Profile</a></div>`),
+    about:()=>showSheet('About the creator',`<p>Created by Alekzz (Alexander Jr. Binagatan)</p><p>Hey! I’m a BSIT student from Cebu Institute of Technology - University (CIT-U) who loves building fun, offline-friendly web and mobile apps, designing UI/UX, and editing videos. I made UNNO so barkadas and families can play anytime, anywhere—even with zero signal. Thanks for playing!</p><div class="col" style="margin-top:10px"><a class="bt B" style="text-decoration:none;color:#111" href="${CREATOR_PORTFOLIO}" target="_blank" rel="noopener noreferrer">Visit Portfolio</a><a class="bt" style="text-decoration:none;color:var(--tx)" href="${CREATOR_FB}" target="_blank" rel="noopener noreferrer">Facebook Profile</a></div>`),
     report:()=>{
-      const d=showSheet('Report a problem or idea',`<textarea class="bx" id="repTxt" rows="5" placeholder="What went wrong, or what should we add?"></textarea><button class="bt G" type="button" id="repSend" style="margin-top:8px">Submit</button>`);
+      const d=showSheet('Report a problem or idea',`<textarea class="bx" id="repTxt" rows="5" placeholder="What went wrong, or what should we add?"></textarea><button class="bt G" type="button" id="repSend" style="width:max-content;margin:8px auto 0">Submit</button>`);
       d.querySelector('#repSend').onclick=()=>{
         const v=d.querySelector('#repTxt').value.trim();if(!v){d.querySelector('#repTxt').focus();return toast('Please describe the problem or idea first.')}
         const details=`UNNO version: ${VERSION}\nDevice: ${navigator.userAgent}\nPlatform: ${navigator.platform||'unknown'}\nLanguage: ${navigator.language||'unknown'}\nScreen: ${screen.width}×${screen.height} at ${devicePixelRatio}x\nApp viewport: ${innerWidth}×${innerHeight}\nOnline: ${navigator.onLine?'yes':'no'}`;

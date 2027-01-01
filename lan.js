@@ -1,7 +1,9 @@
 (() => {
   const QR_ENCODER = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
-  const QR_SCANNER = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+  const QR_SCANNER = './vendor/zxing-wasm/reader/index.js';
+  const QR_READER_OPTIONS = { formats: ['QRCode'], tryHarder: true, tryRotate: true, tryInvert: true, maxNumberOfSymbols: 1 };
   const loadedScripts = new Map();
+  let qrScannerPromise;
 
   function loadScript(src) {
     if (loadedScripts.has(src)) return loadedScripts.get(src);
@@ -17,6 +19,42 @@
     });
     loadedScripts.set(src, promise);
     return promise;
+  }
+
+  function getQrScanner() {
+    if (!qrScannerPromise) {
+      qrScannerPromise = loadScript(QR_SCANNER).then(async () => {
+        const scanner = window.ZXingWASM;
+        if (!scanner || typeof scanner.readBarcodes !== 'function' || typeof scanner.prepareZXingModule !== 'function') {
+          throw new Error('The local QR scanner did not initialize.');
+        }
+        await scanner.prepareZXingModule({
+          overrides: {
+            locateFile: (path, prefix) => path.endsWith('.wasm')
+              ? new URL(`./vendor/zxing-wasm/reader/${path}`, document.baseURI).href
+              : prefix + path
+          },
+          fireImmediately: true
+        });
+        return scanner;
+      }).catch(error => {
+        qrScannerPromise = null;
+        throw error;
+      });
+    }
+    return qrScannerPromise;
+  }
+
+  async function createNativeQrDetector() {
+    if (typeof window.BarcodeDetector !== 'function') return null;
+    try {
+      const formats = await window.BarcodeDetector.getSupportedFormats();
+      if (!formats.includes('qr_code')) return null;
+      return new window.BarcodeDetector({ formats: ['qr_code'] });
+    } catch (error) {
+      console.warn('Native QR scanning is unavailable; using the local ZXing decoder.', error);
+      return null;
+    }
   }
 
   async function transform(bytes, Stream, format) {
@@ -197,8 +235,6 @@
 
   async function decodeQrImage(file) {
     if (!file || (file.type && !file.type.startsWith('image/'))) throw new Error('Choose an image file containing a QR code.');
-    await loadScript(QR_SCANNER);
-    if (typeof window.jsQR !== 'function') throw new Error('The QR scanner did not initialize.');
     let image, releaseImage = () => {};
     if (typeof createImageBitmap === 'function') {
       try {
@@ -224,6 +260,15 @@
       }
     }
     try {
+      const nativeDetector = await createNativeQrDetector();
+      if (nativeDetector) {
+        try {
+          const [result] = await nativeDetector.detect(image);
+          if (result?.rawValue) return result.rawValue;
+        } catch (error) {
+          console.warn('Native QR photo scan failed; trying the local ZXing decoder.', error);
+        }
+      }
       const scale = Math.min(1, 2400 / Math.max(image.width, image.height));
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(image.width * scale));
@@ -232,9 +277,10 @@
       if (!context) throw new Error('Could not prepare the selected image for QR scanning.');
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-      const result = window.jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: 'attemptBoth' });
-      if (!result?.data) throw new Error('No QR code was found. Choose a clearer, uncropped photo.');
-      return result.data;
+      const scanner = await getQrScanner();
+      const [result] = await scanner.readBarcodes(pixels, QR_READER_OPTIONS);
+      if (!result?.text) throw new Error('No QR code was found. Choose a clearer, uncropped photo.');
+      return result.text;
     } finally {
       releaseImage();
     }
@@ -242,8 +288,8 @@
 
   async function startScanner(video, onCode, onError, focusPoint) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS. You can paste a room QR code instead.');
-    await loadScript(QR_SCANNER);
-    if (typeof window.jsQR !== 'function') throw new Error('The QR scanner did not initialize.');
+    let nativeDetector = await createNativeQrDetector();
+    let scannerPromise = null;
     const stream = await openScannerCamera();
     const track = stream.getVideoTracks()[0];
     let focusHideTimer;
@@ -301,10 +347,16 @@
     video.addEventListener('pointerdown', focusAtPoint, { passive: false });
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) {
+      stream.getTracks().forEach(track => track.stop());
+      video.srcObject = null;
+      throw new Error('Could not prepare the camera preview for QR scanning.');
+    }
     let active = true;
     let frame;
     let busy = false;
     let lastScan = 0;
+    let nativeAttempts = 0;
     const stop = () => {
       active = false;
       cancelAnimationFrame(frame);
@@ -324,21 +376,46 @@
         lastScan = timestamp;
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
         try {
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
           const image = context.getImageData(0, 0, canvas.width, canvas.height);
-          const result = window.jsQR(image.data, image.width, image.height, { inversionAttempts: 'dontInvert' });
-          if (result?.data) {
+          const decodeFrame = async () => {
+            let code = '';
+            if (nativeDetector && nativeAttempts < 3) {
+              try {
+                const results = await nativeDetector.detect(canvas);
+                code = results.find(result => result.rawValue)?.rawValue || '';
+              } catch (error) {
+                console.warn('Native camera QR scan failed; switching to the local ZXing decoder.', error);
+                nativeDetector = null;
+              }
+              nativeAttempts++;
+            }
+            if (!code && (!nativeDetector || nativeAttempts >= 3)) {
+              if (!scannerPromise) scannerPromise = getQrScanner();
+              const scanner = await scannerPromise;
+              const [result] = await scanner.readBarcodes(image, QR_READER_OPTIONS);
+              code = result?.text || '';
+            }
+            return code;
+          };
+          decodeFrame().then(code => {
+            busy = false;
+            if (!active || !code) return;
             stop();
-            onCode(result.data);
-            return;
-          }
+            onCode(code);
+          }, error => {
+            busy = false;
+            if (!active) return;
+            stop();
+            onError?.(error);
+          });
         } catch (error) {
+          busy = false;
           stop();
           onError?.(error);
           return;
         }
-        busy = false;
       }
       frame = requestAnimationFrame(scan);
     };

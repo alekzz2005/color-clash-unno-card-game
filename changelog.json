@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.2.6",
+    "date": "Jan 2, 2027",
+    "changes": [
+      "Replaced jsQR with native QR scanning and a locally cached ZXing-WASM fallback",
+      "Added visible progress while decoding QR photos from the gallery",
+      "Centered the report Submit button, corrected the UNNO creator copy, and reduced lobby Kick button size"
+    ]
+  },
+  {
     "version": "1.2.5",
     "date": "Jan 2, 2027",
     "changes": [
