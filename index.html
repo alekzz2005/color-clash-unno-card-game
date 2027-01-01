@@ -44,7 +44,7 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .pile{position:relative;flex:1;min-height:500px}.pile .c{position:absolute}.drop{position:absolute;left:calc(50% - 45px);top:calc(50% - 61px);width:90px;height:122px;border:3px dashed var(--Y);border-radius:12px}
 .drag,.deal{touch-action:none;cursor:grab}.got{color:var(--G)}
 .shade{position:absolute;inset:0;background:#000a;z-index:70}.picker,.lift{position:relative;z-index:80}.picker h3{color:#fff;margin-bottom:8px}.lift{pointer-events:none}.shade~.picker{position:absolute;left:14px;right:14px;top:150px}.wild .big{position:relative;z-index:80;pointer-events:none}
-.fab{position:absolute;right:14px;bottom:66px;z-index:60}.fab>.bt{width:50px;border-radius:50%;margin-left:auto}.fab>.menu{position:absolute;right:0;bottom:52px;width:170px}.fab>.menu.new{animation:pop .2s}.fab .gear{width:50px;align-self:flex-end}
+.fab{position:absolute;right:14px;bottom:128px;z-index:60}.fab>.bt{width:50px;border-radius:50%;margin-left:auto}.fab>.menu{position:absolute;right:0;bottom:52px;width:170px}.fab>.menu.new{animation:pop .2s}.fab .gear{width:50px;align-self:flex-end}
 @keyframes pop{from{opacity:0;translate:0 12px}}
 [data-a]{cursor:pointer}[data-id],.mv,.drag,.deal{touch-action:none;user-select:none}input{font:inherit;width:150px;background:var(--bg);color:var(--tx);border:2px solid var(--ln);border-radius:6px;padding:3px 6px}
 #toast{position:fixed;top:40%;left:50%;translate:-50%;z-index:120;width:max-content;max-width:90%}#toast[hidden]{display:none}
@@ -61,8 +61,9 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 @keyframes drawPop{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:1;transform:translateY(4px) scale(1.1)}80%{opacity:1;transform:translateY(12px) scale(1)}100%{opacity:0;transform:translateY(20px) scale(.9)}}
 textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:vertical}
 .lan-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lan-options .bt{font-size:8px}.signal{width:100%;min-height:84px;resize:vertical;font:8px/1.5 P,monospace;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:8px;padding:8px}
-.qr-box,.lan-qr{display:flex;justify-content:center;align-items:center;margin:8px auto;padding:10px;background:#fff;border-radius:8px;width:min(240px,80vw);min-height:200px}.qr-box svg,.lan-qr svg{width:100%;height:auto;max-height:240px}.scan-video,.lan-camera video{width:100%;max-height:240px;object-fit:cover;border:3px solid var(--G);border-radius:8px;background:#000}.lan-note{font-size:10px;text-align:center;line-height:1.6}.lan-name{width:100%}
-.lan-code{font-size:8px;line-height:1.5;overflow-wrap:anywhere;background:var(--pn);border:1px solid var(--ln);border-radius:7px;padding:8px;max-height:76px;overflow:auto;user-select:text}.lan-camera{margin:8px auto}.lan-camera video{min-height:140px}.lan-wifi{text-align:center;font-size:9px;margin:12px auto}.lan-wifi #wifiQr{width:140px;min-height:140px;margin:6px auto;padding:6px;background:#fff;border-radius:8px}.lan-wifi svg{width:100%;height:auto}#app input:not([type=checkbox]),#app textarea{width:100%;font:9px P;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:7px;padding:9px}#app label{font-size:8px}
+.qr-box,.lan-qr{display:flex;justify-content:center;align-items:center;margin:8px auto;padding:12px;background:#fff;border-radius:8px;width:min(320px,88vw);aspect-ratio:1}.qr-box svg,.lan-qr svg{width:100%;height:auto;max-height:320px}.scan-video,.lan-camera video{width:100%;height:100%;object-fit:cover;border:3px solid var(--G);border-radius:8px;background:#000}.lan-note{font-size:10px;text-align:center;line-height:1.6}.lan-name{width:100%}
+.lan-code{font-size:8px;line-height:1.5;overflow-wrap:anywhere;background:var(--pn);border:1px solid var(--ln);border-radius:7px;padding:8px;max-height:76px;overflow:auto;user-select:text}.lan-camera{width:min(310px,86vw);aspect-ratio:1;margin:8px auto}.lan-camera video{display:block;min-height:0;max-height:none}.lan-wifi{text-align:center;font-size:9px;margin:12px auto}.lan-wifi #wifiQr{width:140px;min-height:140px;margin:6px auto;padding:6px;background:#fff;border-radius:8px}.lan-wifi svg{width:100%;height:auto}#app input:not([type=checkbox]),#app textarea{width:100%;font:9px P;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:7px;padding:9px}#app label{font-size:8px}
+.lan-status{font-size:8px;text-align:center;color:var(--tx);opacity:.8;padding:2px}.lan-status:empty{display:none}
 
 /* Center deck stack during deal */
 .deck-stack{position:relative;width:66px;height:98px}
@@ -75,7 +76,8 @@ textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:
 .p.hit-fx{animation:hitShake .38s ease-in-out}
 
 /* Quick callout speech bubble pointing to speaker */
-.bubble{position:absolute;bottom:100%;left:50%;translate:-50% -6px;background:var(--ln);color:var(--bg);padding:5px 8px;border-radius:8px;font-size:8px;white-space:nowrap;z-index:65;box-shadow:0 3px 0 #0006;pointer-events:none;animation:bubblePop .2s ease-out}
+.bubble{position:absolute;bottom:100%;left:50%;translate:-50% -6px;background:var(--ln);color:var(--bg);padding:5px 8px;border-radius:8px;font-size:8px;white-space:nowrap;z-index:65;box-shadow:0 3px 0 #0006;pointer-events:none}
+.bubble.bubble-new{animation:bubblePop .2s ease-out}
 .bubble::after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:6px solid transparent;border-top-color:var(--ln)}
 #app .tb .p.top-seat .bubble{position:relative;top:auto;bottom:auto;left:auto;right:auto;align-self:center;translate:0;width:max-content;max-width:80px;white-space:normal;text-align:center;margin:10px 0}
 #app .tb .p.top-seat .bubble::after{top:auto;bottom:100%;left:50%;right:auto;translate:-50% 0;border-top-color:transparent;border-bottom-color:var(--ln)}
@@ -104,6 +106,8 @@ dialog.sheet>*{margin:8px 0}
 .release{text-align:left;font-size:13px}.release h4{font-family:P;font-size:9px;margin:10px 0 4px;color:var(--Y)}.release ul{padding-left:18px}.release li{margin:4px 0}
 #aiLoad{position:fixed;inset:0;z-index:130;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}
 #aiLoad[hidden]{display:none}
+.ai-spinner{width:34px;height:34px;margin:2px auto 12px;border:4px solid #fff5;border-top-color:var(--Y);border-radius:50%;animation:aiSpin .8s linear infinite}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
 .sw-pick{width:28px;height:28px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;flex:none}
 .sw-pick.on{outline:3px solid var(--Y);outline-offset:2px}
 .foot-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
@@ -114,9 +118,9 @@ dialog.sheet>*{margin:8px 0}
 <input type="file" id="photoIn" accept="image/*" capture="user" hidden>
 <div class="ph" id="app"></div>
 <div id="toast" class="bx" role="status" hidden></div>
-<div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
+<div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const AVATAR_COLORS = ['#fde68a','#fed7aa','#fecdd3','#f5d0fe','#ddd6fe','#bfdbfe','#a7f3d0','#bbf7d0'];
@@ -160,18 +164,88 @@ try{
   }
 }catch(e){}
 
-let K=1,G,on={},T,TI,HB,sel,ac,lock,at='',bubbles={};
+let K=1,G,on={},T,TI,HB,sel,ac,lock,at='',bubbles={},bubbleTokens={};
 const NET={
-  role:'solo',room:'',playerId:'',connections:new Map(),pending:new Map(),
-  peer:null,send:null,stopScanner:null,handHidden:true,inviteId:'',disconnected:false
+  role:'solo',room:'',playerId:'',connections:new Map(),pending:new Map(),avatars:new Map(),seenBubbles:new Set(),profileAvatar:null,profileSending:false,
+  peer:null,send:null,stopScanner:null,handHidden:true,inviteId:'',disconnected:false,
+  fx:null,seenFxId:'',wildCardId:null,pingIv:null,lastPong:0,rttMs:null,connectionState:'new'
 };
 const LANCFG={mode:'hotspot',ssid:'',password:'',wifiQr:false,fillBots:false};
 
 const keep=()=>{try{localStorage.unnoP=JSON.stringify(P);if(G)localStorage.unnoG=JSON.stringify(G)}catch(e){}};
 const newId=()=>crypto.randomUUID?.()||`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,12)}`;
 const cleanLanName=s=>String(s||'').replace(/[<>&"]/g,'').trim().slice(0,10)||'Player';
-const netSend=(channel,message)=>{if(channel?.readyState==='open')channel.send(JSON.stringify(message))};
+const netSend=(channel,message)=>{
+  if(channel?.readyState!=='open')return false;
+  try{channel.send(JSON.stringify(message));return true}
+  catch(error){console.warn('LAN message could not be sent.',error);return false}
+};
 function netPlayerId(p,i){return p.netId||(i===0?'host':p.isBot?`bot-${i}`:`player-${i}`)}
+function setNetEffect(effect){if(NET.role==='host')NET.fx={...effect,id:newId(),at:Date.now()}}
+function validLanAvatar(value){return typeof value==='string'&&value.length<=90000&&/^data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(value)}
+function clientConnectionLabel(){
+  if(NET.role!=='client')return '';
+  if(NET.disconnected||['failed','closed'].includes(NET.connectionState))return 'Connection lost · reconnect to host';
+  if(NET.connectionState==='disconnected')return 'Connection interrupted · trying to reconnect';
+  if(!NET.lastPong)return 'Connection: checking…';
+  if(Date.now()-NET.lastPong>6500)return 'Connection: lagging · no recent reply';
+  if(NET.rttMs==null)return 'Connection: checking…';
+  const quality=NET.rttMs>700?'Lagging':NET.rttMs>250?'Slow':'Good';
+  return `Connection: ${quality} · ${NET.rttMs} ms`;
+}
+function updateConnectionStatus(){
+  const el=$('#lanConnectionStatus');
+  if(el)el.textContent=clientConnectionLabel();
+}
+function startConnectionMonitor(){
+  clearInterval(NET.pingIv);
+  NET.lastPong=Date.now();NET.rttMs=null;
+  NET.pingIv=setInterval(()=>{
+    const sentAt=Date.now();
+    if(NET.role==='client')netSend(NET.peer?.channel,{type:'ping',sentAt});
+    else if(NET.role==='host')NET.connections.forEach(connection=>netSend(connection.channel,{type:'ping',sentAt}));
+    updateConnectionStatus();
+  },2000);
+}
+function compactLanAvatar(data){
+  if(!validLanAvatar(data))return Promise.resolve('');
+  return new Promise(resolve=>{
+    const image=new Image();
+    image.onload=()=>{
+      const canvas=document.createElement('canvas'),size=128;
+      canvas.width=size;canvas.height=size;
+      canvas.getContext('2d').drawImage(image,0,0,size,size);
+      resolve(canvas.toDataURL('image/jpeg',.65));
+    };
+    image.onerror=()=>resolve('');
+    image.src=data;
+  });
+}
+async function sendRoomAvatars(connection){
+  for(const player of G.p){
+    const id=player.netId||'host';
+    if(player.aiAvatar){
+      const data=await compactLanAvatar(player.aiAvatar);
+      if(data)netSend(connection.channel,{type:'avatar',id,data});
+    }
+  }
+}
+async function sendAvatarToRoom(id,data){
+  const avatar=data?await compactLanAvatar(data):'';
+  NET.connections.forEach(connection=>netSend(connection.channel,{type:'avatar',id,data:avatar}));
+}
+function startClientProfileSend(){
+  if(NET.role!=='client'||NET.peer?.channel?.readyState!=='open')return;
+  const source=P.aiAvatar||'';
+  if(NET.profileAvatar===source||NET.profileSending)return;
+  NET.profileSending=true;
+  compactLanAvatar(source).then(avatar=>{
+    NET.profileSending=false;
+    if(NET.role!=='client'||NET.peer?.channel?.readyState!=='open')return;
+    if(P.aiAvatar!==source){startClientProfileSend();return}
+    if(netSend(NET.peer.channel,{type:'profile',avatar}))NET.profileAvatar=source;
+  });
+}
 function netPublishState(){
   if(NET.role!=='host'||!G)return;
   const order=[0,...(G.seat||[])].filter((i,j,a)=>i>=0&&i<G.p.length&&a.indexOf(i)===j);
@@ -189,7 +263,8 @@ function netPublishState(){
     winnerId:G.continue==null?null:netPlayerId(G.p[G.continue],G.continue),
     loserId:G.loser==null?null:netPlayerId(G.p[G.loser],G.loser),dare:G.dare,paused:!!G.paused,
     rules:{stack:!!P.stack,timer:P.timer||0,out:P.out,inu:!!P.inu,loser:!!P.loser},
-    readyIds:G.readyIds||[],bubbles:order.map(i=>({id:netPlayerId(G.p[i],i),text:bubbles[i]})).filter(x=>x.text)
+    readyIds:G.readyIds||[],shuffleLeft:G.sh||0,dealerId:G.dealer==null?null:netPlayerId(G.p[G.dealer],G.dealer),
+    fx:NET.fx,bubbles:order.map(i=>({id:netPlayerId(G.p[i],i),text:bubbles[i],eventId:bubbleTokens[i]})).filter(x=>x.text)
   };
   NET.connections.forEach((connection,id)=>{
     const own=G.p.find(p=>p.netId===id);
@@ -200,12 +275,13 @@ function netPublishState(){
 function netApplyState(state){
   if(NET.role!=='client'||state.room!==NET.room||!Array.isArray(state.players))return;
   if(state.phase==='facedown'&&NET.dealId!==state.dealId){NET.dealId=state.dealId;NET.handHidden=true}
+  const pendingWild=NET.wildCardId;
   const own=state.players.findIndex(p=>p.id===NET.playerId);
   if(own<0)return toast('Your seat is missing from this room.');
   const ordered=[...state.players.slice(own),...state.players.slice(0,own)];
   const indexById=new Map(ordered.map((p,i)=>[p.id,i]));
   G={
-    p:ordered.map(p=>({netId:p.id,k:p.name,h:p.id===NET.playerId?(state.hand||[]):Array.from({length:p.count},(_,i)=>({id:`hidden-${p.id}-${i}`})),isBot:p.isBot,connected:p.connected,avatarId:p.avatarId,avColor:p.avColor})),
+    p:ordered.map(p=>({netId:p.id,k:p.name,h:p.id===NET.playerId?(state.hand||[]):Array.from({length:p.count},(_,i)=>({id:`hidden-${p.id}-${i}`})),isBot:p.isBot,connected:p.connected,avatarId:p.avatarId,avColor:p.avColor,aiAvatar:p.id===NET.playerId?P.aiAvatar:NET.avatars.get(p.id)||''})),
     seat:ordered.slice(1).map((_,i)=>i+1),draw:Array.from({length:state.drawCount||0},(_,i)=>({id:`deck-${i}`})),
     pile:state.discard||[],col:state.color,turn:indexById.get(state.turnId)||0,
     dir:state.dir,stack:state.stack,last:state.last,stackCards:state.stackCards||0,
@@ -214,24 +290,65 @@ function netApplyState(state){
     msg:state.msg||'',lp:state.lastPlayerId==null?null:indexById.get(state.lastPlayerId),readyIds:state.readyIds||[],dealId:state.dealId,
     paused:state.paused,hide:NET.handHidden,play:['game','continue','gameover'].includes(state.phase),
     gameOver:state.phase==='gameover',continue:state.phase==='continue'?indexById.get(state.winnerId):null,
-    loser:state.loserId==null?null:indexById.get(state.loserId),dare:state.dare,rules:state.rules||{}
+    loser:state.loserId==null?null:indexById.get(state.loserId),dare:state.dare,rules:state.rules||{},
+    sh:state.shuffleLeft||0,dealer:state.dealerId==null?null:indexById.get(state.dealerId)
   };
-  bubbles={};
-  (state.bubbles||[]).forEach(item=>{const i=indexById.get(item.id);if(i!=null)bubbles[i]=item.text});
+  bubbles={};bubbleTokens={};
+  (state.bubbles||[]).forEach(item=>{const i=indexById.get(item.id);if(i!=null){bubbles[i]=item.text;bubbleTokens[i]=item.eventId||''}});
+  if(state.phase!=='game')NET.wildCardId=null;
+  syncClientHeartbeat();
   if(state.phase==='lobby'){lobby();return}
-  if(state.phase==='game'){draw();return}
+  if(state.phase==='game'){
+    draw();syncClientHeartbeat();
+    if(pendingWild!=null&&G.turn===0&&G.p[0].h.some(card=>card.id===pendingWild))openWildPicker(pendingWild);
+    if(state.fx?.id&&state.fx.id!==NET.seenFxId){NET.seenFxId=state.fx.id;playClientEffect(state.fx,indexById)}
+    return;
+  }
   if(state.phase==='continue'){view(winnerScreen(G.continue),'continue');return}
   if(state.phase==='gameover'){remoteLoserScreen();return}
   if(state.phase==='facedown'||state.phase==='arrange'){clientDealScreen();return}
+  if(state.phase==='shuffle'){clientShuffleScreen();return}
+  if(state.phase==='deal'){clientDealingScreen();return}
   const labels={gather:'Host is gathering the deck…',shuffle:'Host is shuffling…',deal:'Host is dealing the cards…',facedown:'Your cards are dealt face-down.',arrange:'Reveal and arrange your cards on your phone.'};
   view(h('LAN Room')+bn(labels[state.phase]||'Waiting for host…')+ct(`${state.players.length} players connected`)+clientReconnectButton()+btn('Home','home'),'lanWait');
 }
 function clientMessage(message){
-  if(message.type==='state'){NET.disconnected=false;netApplyState(message)}
+  if(message.type==='ping')netSend(NET.peer?.channel,{type:'pong',sentAt:message.sentAt});
+  else if(message.type==='pong'){NET.lastPong=Date.now();NET.rttMs=Math.max(0,NET.lastPong-Number(message.sentAt||NET.lastPong));updateConnectionStatus()}
+  else if(message.type==='avatar'){
+    if(message.id&&(!message.data||validLanAvatar(message.data))){
+      if(message.data)NET.avatars.set(message.id,message.data);else NET.avatars.delete(message.id);
+      if(G?.p){const player=G.p.find(p=>p.netId===message.id);if(player)player.aiAvatar=message.data||'';if(at==='game')draw();else if(at==='lobby')lobby()}
+    }
+  }
+  else if(message.type==='state'){NET.disconnected=false;netApplyState(message)}
   else if(message.type==='notice')toast(message.text||'Room update');
   else if(message.type==='error')toast(message.text||'The host rejected that move.');
 }
 function clientReconnectButton(){return NET.role==='client'&&NET.disconnected?btn('Reconnect to host','join','B'):''}
+function clientConnectionStatus(){return NET.role==='client'?`<div id="lanConnectionStatus" class="lan-status">${esc(clientConnectionLabel())}</div>`:''}
+function syncClientHeartbeat(){
+  const active=NET.role==='client'&&G?.play&&G.stack>0&&G.turn===0&&!G.paused;
+  if(active){
+    A.classList.add('nervous-screen');
+    if(!HB){sndHeartbeat();HB=setInterval(()=>{if(at==='game'&&G.stack>0&&!G.paused)sndHeartbeat()},1150)}
+  }else{
+    clearInterval(HB);HB=null;A.classList.remove('nervous-screen');
+  }
+}
+function playClientEffect(effect,indexById){
+  if(Date.now()-(effect.at||0)>2500)return;
+  const targetIndex=indexById.get(effect.targetId);
+  if(effect.type==='play'){
+    const sourceIndex=indexById.get(effect.playerId),source=$('#s'+sourceIndex),discard=A.querySelector('.hit .c.top-card');
+    if(source&&discard)fly(source,discard,c(effect.cardColor||'Y',effect.cardValue||'?'));
+    if(targetIndex!=null&&effect.special&&discard)setTimeout(()=>flySymbol(discard,targetIndex,effect.special,effect.color),220);
+  }else if(effect.type==='draw'&&targetIndex!=null){
+    const source=A.querySelector('.deck-stack')||A.querySelector('[data-a="draw"]'),target=$('#s'+targetIndex),count=Math.min(8,effect.count||1);
+    if(source&&target)for(let i=0;i<count;i++)setTimeout(()=>fly(source,target),i*45);
+    if(target&&count>1){const badge=document.createElement('div');badge.className='draw-pop';badge.textContent=`+${effect.count} CARDS!`;target.append(badge);setTimeout(()=>badge.remove(),1400)}
+  }
+}
 function clientConnectionLost(){
   if(G?.gameOver)return remoteLoserScreen();
   if(G?.continue!=null)return view(winnerScreen(G.continue),'continue');
@@ -257,6 +374,7 @@ function av(n,p=5){
 function playerAvatar(i,size=4){
   if(i===0)return av('Ikaw',size);
   const p=G.p[i],z=Math.min(150,size*12),color=/^#[0-9a-f]{6}$/i.test(p?.avColor||'')?p.avColor:'#cbd5e1';
+  if(p?.aiAvatar)return `<div class="av" style="width:${z}px;height:${z}px;background:${color}"><img src="${esc(p.aiAvatar)}" alt="${esc(p.k||'Player')}"></div>`;
   return `<div class="av" style="width:${z}px;height:${z}px;background:${color};color:#1e293b;font-family:P;font-size:${Math.max(10,z*.38)|0}px">${esc(initial(p?.avatarId||p?.k))}</div>`;
 }
 const c=(k,v,st='',cls='')=>{const col=k[0]=='W'?'#222':'var(--'+k[0]+')',key=k=='W'&&v=='W'?'Wild':v,sym=F[key];return `<div class="c ${cls}" style="background:${col};${st}"><span class="ix">${v=='Skip'||v=='Rev'?ras(F[v],15,'#fff'):v=='W'?ras(F.Wild,15):v}</span>${sym?ras(sym,44,'#fff'):v}</div>`};
@@ -314,15 +432,16 @@ function flySymbol(fromEl,toId,symKey,colCode){
 }
 
 function showBubble(i,text){
-  bubbles[i]=text;
+  const eventId=newId();bubbles[i]=text;bubbleTokens[i]=eventId;
   clearTimeout(bubbles['t'+i]);
   const seatEl=$('#s'+i);
   if(seatEl){
     seatEl.querySelector('.bubble')?.remove();
-    seatEl.querySelector('.av')?.insertAdjacentHTML('afterend',`<div class="bubble">${esc(text)}</div>`);
+    NET.seenBubbles.add(eventId);
+    seatEl.querySelector('.av')?.insertAdjacentHTML('afterend',`<div class="bubble bubble-new">${esc(text)}</div>`);
   }
   bubbles['t'+i]=setTimeout(()=>{
-    delete bubbles[i];
+    delete bubbles[i];delete bubbleTokens[i];
     $('#s'+i)?.querySelector('.bubble')?.remove();
     if(NET.role==='host')netPublishState();
   },2400);
@@ -404,7 +523,7 @@ function startBgm(){
   }catch(e){}
 }
 const buzz=(ms=120)=>P.vib&&navigator.vibrate&&navigator.vibrate(ms);
-const stop=()=>{clearTimeout(T);clearInterval(TI);clearInterval(HB);A.classList.remove('nervous-screen')};
+const stop=()=>{clearTimeout(T);clearInterval(TI);clearInterval(HB);T=TI=HB=null;A.classList.remove('nervous-screen')};
 
 // ==================== BOBBLEHEAD AVATAR ENGINE (from Huli Ka Balbon) ====================
 const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
@@ -500,11 +619,20 @@ $('#photoIn').onchange=async e=>{
   try{
     rawSelfie=await fileToDataUrl(file,720);
     P.aiAvatar=await Promise.race([makeBobblehead(rawSelfie,P.outfit|0),new Promise((_,rej)=>setTimeout(()=>rej(new Error('SLOW')),120000))]);
+    syncLocalLanAvatar();
     keep();snd([523,659,784]);profile();toast('Bobblehead ready!');
   }catch(err){
     toast(err.message==='NOFACE'?'No face found. Face the camera in good light.':'Could not make bobblehead. Check internet.');
   }finally{$('#aiLoad').hidden=true}
 };
+function syncLocalLanAvatar(){
+  if(NET.role==='client')startClientProfileSend();
+  else if(NET.role==='host'&&G?.p?.[0]){
+    G.p[0].aiAvatar=P.aiAvatar||'';
+    sendAvatarToRoom('host',P.aiAvatar||'');
+    if(at==='lobby')lobby();
+  }
+}
 
 // ==================== SCREENS & UI ====================
 let q='';for(let y=0;y<22;y++)for(let x=0;x<22;x++){const f=(x<7||x>14)&&(y<7)||x<7&&y>14,a=x%15,b=y%15;if(f?(a%6==0||b%6==0||a>1&&a<5&&b>1&&b<5):(x*7+y*11+x*y)%3==0)q+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
@@ -512,7 +640,7 @@ const seats=['Ikaw','Ben','Carla','Dodong'];
 const pl=(n,x,y,num,note='')=>`<div class="p" style="left:${x}px;top:${y}px">${av(n,4)}<b>${n}</b>${num?`<div class="row" style="gap:0">${back('','sm').repeat(Math.min(num,4))}<b style="margin-left:9px">${num}</b></div>`:''}<span>${note}</span></div>`;
 
 function home(){
-  leaveLan();stop();stopBgm();bubbles={};
+  leaveLan();stop();stopBgm();bubbles={};bubbleTokens={};on.arrange=false;
   view(`<div class="mid col">${ct(row(c('R','U','transform:rotate(-12deg)'),c('Y','N'),c('G','N'),c('B','O','transform:rotate(12deg)')))}${h('UNNO')}${btn('Create room','create','R')}${btn('Join room','join','B')}${btn('Solo vs bots','solo','G')}${btn('Pass & play','pass')}${btn('How to play','how')}${btn('Leaderboard','board')}</div>`
     +row(btn(P.light?'Dark':'Light','theme'),btn('SFX '+(P.sfx?'on':'off'),'sfx'),btn('BGM '+(P.bgm?'on':'off'),'bgm'))
     +`<div class="foot-links">${btn(`v${VERSION} Updates`,'updates')}${btn('Install app','install')}${btn('About','about')}${btn('Report','report')}</div>`,'home');
@@ -562,11 +690,12 @@ function stopLanScanner(clearKind=true){
 function leaveLan(){
   const oldRole=NET.role;
   NET.role='solo';
+  clearInterval(NET.pingIv);NET.pingIv=null;
   stopLanScanner();
   NET.pending.forEach(entry=>entry.peer?.close());
   NET.connections.forEach(connection=>connection.peer?.close());
   NET.peer?.close();
-  NET.pending.clear();NET.connections.clear();NET.peer=null;NET.room='';NET.playerId='';NET.disconnected=false;
+  NET.pending.clear();NET.connections.clear();NET.avatars.clear();NET.seenBubbles.clear();NET.peer=null;NET.room='';NET.playerId='';NET.disconnected=false;NET.connectionState='new';NET.wildCardId=null;NET.fx=null;NET.profileAvatar=null;NET.profileSending=false;
   if(oldRole==='host')NET.send=null;
 }
 function hostReturn(){
@@ -594,14 +723,15 @@ async function createLanRoom(){
     if(LANCFG.wifiQr&&!LANCFG.ssid)return toast('Enter a Wi-Fi network name before enabling its QR code.');
   }
   P.name=name;keep();
-  NET.role='host';NET.room=newId();NET.playerId='host';NET.pending.clear();NET.connections.clear();
-  G={p:[{k:name,h:[],netId:'host',avatarId:initial(name),avColor:P.avColor||''}],seat:[],draw:deck(),pile:[],turn:0,dir:1,won:[],stack:0,stackCards:0,pend:null,sh:10,play:0,msg:'',dealer:0,room:NET.room};
+  NET.role='host';NET.room=newId();NET.playerId='host';NET.pending.clear();NET.connections.clear();NET.fx=null;
+  G={p:[{k:name,h:[],netId:'host',avatarId:initial(name),avColor:P.avColor||'',aiAvatar:P.aiAvatar||''}],seat:[],draw:deck(),pile:[],turn:0,dir:1,won:[],stack:0,stackCards:0,pend:null,sh:10,play:0,msg:'',dealer:0,room:NET.room};
   if(P.wake)navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});
   lobby();
 }
 async function createInvite(){
+  if(G.play||G.gameOver)return toast('Players can only be invited from the lobby.');
   const canReconnect=G.p.some(p=>p.netId&&p.connected===false);
-  if((G.p.length+NET.pending.size>=P.max&&!canReconnect)||(G.play&&!canReconnect))return toast('No new players can join right now. Disconnected players can reconnect with a fresh invite.');
+  if(G.p.length+NET.pending.size>=P.max&&!canReconnect)return toast('No new seats are available.');
   if(!window.UNNO_LAN)return toast('LAN tools are unavailable.');
   const peerId=newId();
   NET.returnScreen=at;
@@ -621,7 +751,7 @@ async function createInvite(){
     view(h('Invite a player')+ct('Ask them to scan this with Join room, then scan their reply QR here.')
       +`<div class="lan-qr" id="inviteQr"></div><div class="lan-code">${esc(code)}</div>`
       +(LANCFG.mode==='wifi'&&LANCFG.wifiQr?`<div class="lan-wifi"><b>Wi-Fi network</b><div id="wifiQr"></div></div>`:'')
-      +btn('Scan player reply','scanAnswer','G')+btn('Copy invite code','copyInvite','B')+btn('Back','hostReturn'),'lanInvite');
+      +btn('Scan reply','scanAnswer','G')+btn('Copy invite code','copyInvite','B')+btn('Back','hostReturn'),'lanInvite');
     await renderQr('inviteQr',code);
     if(LANCFG.mode==='wifi'&&LANCFG.wifiQr){
       const wifiValue=value=>String(value).replace(/[\\;,:"]/g,'\\$&');
@@ -649,7 +779,7 @@ async function joinLanOffer(offer){
   if(!window.isSecureContext||typeof RTCPeerConnection!=='function')return toast('LAN multiplayer requires a secure HTTPS app and a browser with WebRTC support.');
   try{
     NET.role='client';NET.room=offer.room;
-    NET.disconnected=false;
+    NET.disconnected=false;NET.connectionState='connecting';
     const savedId=localStorage.unnoLanPlayer;
     NET.playerId=savedId&&/^[a-z0-9-]{8,80}$/i.test(savedId)&&savedId!=='host'?savedId:newId();
     localStorage.unnoLanPlayer=NET.playerId;
@@ -657,11 +787,14 @@ async function joinLanOffer(offer){
     view(h('Connecting…')+ct('Preparing your secure local connection.'),'lanConnecting');
     const peer=await UNNO_LAN.createClientPeer(offer.s,{
       onMessage:clientMessage,
-      onClose:()=>{NET.disconnected=true;toast('Connection to the host was lost. Ask the host for a new invite.');clientConnectionLost()},
-      onState:state=>{if(state==='failed'){NET.disconnected=true;lanConnectionWarning();clientConnectionLost()}},
+      onOpen:startClientProfileSend,
+      onClose:()=>{NET.disconnected=true;NET.connectionState='closed';clearInterval(NET.pingIv);NET.pingIv=null;updateConnectionStatus();toast('Connection to the host was lost. Ask the host for a new invite.');clientConnectionLost()},
+      onState:state=>{NET.connectionState=state;updateConnectionStatus();if(state==='failed'){NET.disconnected=true;lanConnectionWarning();clientConnectionLost()}},
       onError:error=>toast(`LAN connection error: ${error.message||error}`)
     });
     NET.peer=peer;
+    NET.connectionState=peer.pc.connectionState;startConnectionMonitor();
+    startClientProfileSend();
     const profile=playerProfile();
     const answer=await UNNO_LAN.encodeSignal({v:1,r:'answer',room:NET.room,peer:offer.peer,s:peer.answerSdp,p:profile});
     NET.answerCode=answer;
@@ -726,9 +859,10 @@ function hostConnected(peerId){
     G.seat.push(G.p.length-1);
   }
   NET.connections.get(profile.id)?.peer?.close();
-  NET.connections.set(profile.id,{channel,peer:entry.peer,peerId});
+  NET.connections.set(profile.id,{channel,peer:entry.peer,peerId,rttMs:null});
   NET.pending.delete(peerId);entry.peer.profile=profile;
   netSend(channel,{type:'notice',text:'Connected to host.'});
+  sendRoomAvatars(NET.connections.get(profile.id));startConnectionMonitor();
   hostReturn();
 }
 function hostDisconnected(peerId){
@@ -741,6 +875,7 @@ function hostDisconnected(peerId){
     const player=G.p[index];
     if(player){player.connected=false;player.isBot=true}
     NET.connections.delete(profile.id);
+    if(!NET.connections.size){clearInterval(NET.pingIv);NET.pingIv=null}
     NET.pending.delete(peerId);
     if(G.play&&!G.gameOver&&index===G.turn&&!G.paused){begin(true);toast(`${profile.name} disconnected; their turn is now automated.`);return}
     if(!G.play&&!G.gameOver)G.readyIds=(G.readyIds||[]).filter(id=>id!==profile.id);
@@ -754,9 +889,38 @@ function hostMessage(peerId,message){
   const entry=NET.pending.get(peerId);
   const connection=[...NET.connections.values()].find(c=>c.peerId===peerId);
   const id=entry?.profile?.id||entry?.peer?.profile?.id||connection?.peer?.profile?.id;
-  if(!id||message?.type!=='action')return;
+  if(message?.type==='ping'){netSend(connection?.channel||entry?.peer?.channel,{type:'pong',sentAt:message.sentAt});return}
+  if(message?.type==='pong'&&connection){connection.rttMs=Math.max(0,Date.now()-Number(message.sentAt||Date.now()));return}
+  if(!id)return;
   const i=G.p.findIndex(p=>p.netId===id);
   if(i<0)return;
+  if(message?.type==='profile'){
+    const avatar=validLanAvatar(message.avatar)?message.avatar:'';
+    G.p[i].aiAvatar=avatar;sendAvatarToRoom(id,avatar);
+    if(at==='lobby')lobby();else if(at==='game')draw();
+    return;
+  }
+  if(message?.type!=='action')return;
+  if(message.action==='shuffle'){
+    if(at==='shuffle'&&G.dealer===i&&!G.p[i].isBot)shake();
+    return;
+  }
+  if(message.action==='deal'){
+    if(at==='deal'&&G.dealer===i&&!G.p[i].isBot){
+      const target=G.p.findIndex((player,index)=>netPlayerId(player,index)===message.playerId);
+      if(target>=0)deal(target);
+    }
+    return;
+  }
+  if(message.action==='order'){
+    if(!G.play||G.paused||G.gameOver)return;
+    const cards=G.p[i].h,order=message.cardOrder;
+    if(Array.isArray(order)&&order.length===cards.length){
+      const byId=new Map(cards.map(card=>[card.id,card]));
+      if(new Set(order).size===cards.length&&order.every(cardId=>byId.has(cardId))){G.p[i].h=order.map(cardId=>byId.get(cardId));netPublishState()}
+    }
+    return;
+  }
   if(message.action==='ready'){
     if(G.play||G.gameOver||G.p[i].h.length===0)return;
     const cards=G.p[i].h,order=message.cardOrder;
@@ -784,7 +948,7 @@ function hostMessage(peerId,message){
   }else if(message.action==='draw')take(i);
   else if(message.action==='uno'){
     if(G.play&&!G.gameOver&&at==='game')callUno(i);
-  }else if(message.action==='chat'&&['😂','😮','😈','👍','🫡','💀'].includes(message.text)){
+  }else if(message.action==='chat'&&['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].includes(message.text)){
     showBubble(i,message.text);netPublishState();
   }else if(message.action==='rematch'&&G.gameOver){
     startRematch(!!message.useLoser);
@@ -831,7 +995,9 @@ function seat(i,x,y,{k='',note='',count=1,a=''}={}){
   const p=G.p[i],out=G.won.includes(i),one=!out&&p.h.length===1;
   const cls=`${k}${one?' uno-warn':''}`,top=y===0?' top-seat':'';
   const badge=one?`<span class="uno-tag">1 CARD!</span>`:'';
-  const bbl=bubbles[i]?`<div class="bubble">${esc(bubbles[i])}</div>`:'';
+  const bubbleId=bubbleTokens[i]||'',animateBubble=!!bubbleId&&!NET.seenBubbles.has(bubbleId);
+  if(animateBubble)NET.seenBubbles.add(bubbleId);
+  const bbl=bubbles[i]?`<div class="bubble${animateBubble?' bubble-new':''}">${esc(bubbles[i])}</div>`:'';
   return `<div class="p ${G.p.length>4?'s':''} ${out?'out':''}${top}" id="s${i}" ${a} style="left:${x}px;top:${y}px">${ring(i,cls,G.p.length>4?3:4,badge)}${bbl}<b>${i?nm(i):'You'}</b>${count&&i&&p.h.length?`<div class="row" style="gap:0">${back('','sm').repeat(Math.min(p.h.length,4))}<b style="margin-left:9px">${out?'Out':p.h.length}</b></div>`:''}<span>${out?'OUT':p.connected===false?'OFFLINE':note}</span></div>`;
 }
 
@@ -854,26 +1020,44 @@ function centerDeckHtml(n){
 function lobby(){
   keep();
   const host=NET.role!=='client',network=NET.role==='host';
-  const list=G.p.map((p,i)=>bx(row(playerAvatar(i,3),p.k||nm(i),i===0?ras(F.crown,18,'var(--Y)')+' Host':p.connected===false?'Offline bot':p.isBot?'Bot':'Joined'))).join('');
+  const list=G.p.map((p,i)=>bx(row(playerAvatar(i,3),p.k||nm(i),i===0?ras(F.crown,18,'var(--Y)')+' Host':p.connected===false?'Offline bot':p.isBot?'Bot':''))).join('');
   const seatsHtml=[0,...G.seat].map((i,j)=>{
     const[x,y]=spots()[j],movable=i!==0&&host;
     return seat(i,x,y,{note:i?'':`(${network?'host':'bottom'})`,a:movable?`data-m="${i}"`:''}).replace('class="p ','class="p '+(movable?'mv ':''));
   }).join('');
   const realPlayers=G.p.filter(p=>!p.isBot&&p.connected!==false).length,occupied=G.p.length;
-  const invite=network?`<div class="bx"><div class="lan-note">Room ${esc(NET.room.slice(0,8))} · ${realPlayers} connected · ${Math.max(0,P.max-occupied)} seats left</div>${row(btn('Invite player','invite','B'),btn('Scan player reply','scanAnswer','G'))}</div>`:'';
+  const invite=network?`<div class="bx"><div class="lan-note">Room ${esc(NET.room.slice(0,8))} · ${realPlayers} connected · ${Math.max(0,P.max-occupied)} seats left</div>${row(btn('Invite player','invite','B'),btn('Scan reply','scanAnswer','G'))}</div>`:'';
   const start=network&&realPlayers<2?`<div class="bt G" style="opacity:.45">Start game</div>`:host?btn('Start game','gather','G'):'';
   const footer=network?bn(`Stacking ${P.stack?'ON':'OFF'} · Timer ${P.timer?P.timer+'s':'OFF'} · Inuman ${P.inu?'ON':'OFF'}`):host?ct('Drag players to match real seats'):bn('Waiting for host to start the game');
-  view(h('Lobby')+list+ct('Match the table seats to the people around you')+`<div class="tb" style="height:345px">${seatsHtml}</div>`+invite+footer+clientReconnectButton()+start+(network&&realPlayers<2?ct('Needs at least 1 other player to start'):''),'lobby');
+  view(h('Lobby')+list+ct('Match the table seats to the people around you')+`<div class="tb" style="height:345px">${seatsHtml}</div>`+invite+footer+clientConnectionStatus()+clientReconnectButton()+start+(network&&realPlayers<2?ct('Needs at least 1 other player to start'):''),'lobby');
 }
 function swap(a,b){if(NET.role==='client')return;const L=G.seat,x=L.indexOf(a),y=L.indexOf(b);if(x>=0&&y>=0){[L[x],L[y]]=[L[y],L[x]];lobby()}}
 
 let left=0,next;
 function loose(title,n,fn){left=n;next=fn;view(h(title)+`<div class="pile">${[...Array(n)].map((_,i)=>back(`left:${i*83%262}px;top:${i*71%400}px;rotate:${i*47%70-35}deg`,'drag')).join('')}<i class="drop"></i></div>`+ct('Drag or tap each card into the middle')+btn('Deck ready','rd','G'),'gather')}
-function shuffle(){view(h('Shake or tap!')+`<div class="mid col" style="align-items:center">${tap(back('transform:scale(1.8);margin:60px'),'shake')}${h(G.sh+' more to go')}<div class="row">${[...Array(10)].map((_,i)=>`<i class="sw ${i<10-G.sh?'G':''}"></i>`).join('')}</div></div>`,'shuffle')}
+function shuffle(){
+  if(NET.role==='host'&&G.dealer>0&&G.p[G.dealer].connected!==false&&!G.p[G.dealer].isBot){
+    view(h('Shuffle the deck')+bn(`Waiting for ${nm(G.dealer)} to shuffle · ${G.sh} left`),'shuffle');return;
+  }
+  view(h('Shake or tap!')+`<div class="mid col" style="align-items:center">${tap(back('transform:scale(1.8);margin:60px'),'shake')}${h(G.sh+' more to go')}<div class="row">${[...Array(10)].map((_,i)=>`<i class="sw ${i<10-G.sh?'G':''}"></i>`).join('')}</div></div>`,'shuffle');
+}
 function shake(){if(at!='shuffle')return;mix(G.draw);snd([200,260],'triangle',.08,.12);if(--G.sh)shuffle();else dealing()}
+function clientShuffleScreen(){
+  const isDealer=G.dealer!=null&&G.p[G.dealer]?.netId===NET.playerId;
+  const controls=isDealer?btn(`Shuffle cards · ${G.sh} left`,'lanShuffle','G'):bn(`Waiting for ${G.dealer==null?'the host':nm(G.dealer)} to shuffle…`);
+  view(h(isDealer?'Shuffle the deck':'LAN room')+ct('The loser shuffles the cards before dealing.')+controls+clientConnectionStatus()+clientReconnectButton()+btn('Home','home'),'shuffle');
+}
 
 function dealing(){
+  if(NET.role==='host'&&G.dealer>0&&G.p[G.dealer].connected!==false&&!G.p[G.dealer].isBot){
+    view(h('Deal the hands')+bn(`Waiting for ${nm(G.dealer)} to deal the cards.`),'deal');return;
+  }
   view(h('Deal the hands')+`<div class="tb" style="height:470px">${[0,...G.seat].map((i,j)=>{const[x,y]=spots()[j];return seat(i,x,Math.round(y*1.47),{a:`data-a="p:${i}"`,count:0,note:G.p[i].h.length?'<b class="got">7 cards</b>':''})}).join('')}<div class="abs" style="left:133px;top:180px">${centerDeckHtml(G.draw.length)}</div></div>`+ct('Drag or tap a card to each player'),'deal');
+}
+function clientDealingScreen(){
+  const isDealer=G.dealer!=null&&G.p[G.dealer]?.netId===NET.playerId;
+  const controls=isDealer?G.p.map(player=>player.h.length?bn(`${esc(player.k)} · dealt`):btn(`Deal to ${esc(player.k)}`,`lanDeal:${player.netId}`,'B')).join(''):bn(`Waiting for ${G.dealer==null?'the host':nm(G.dealer)} to deal the cards.`);
+  view(h(isDealer?'Deal the hands':'LAN room')+(isDealer?ct('Deal seven cards to each player.'): '')+`<div class="col">${controls}</div>`+clientConnectionStatus()+clientReconnectButton()+btn('Home','home'),'deal');
 }
 function deal(i){
   if(at!='deal'||G.p[i].h.length)return;
@@ -894,7 +1078,7 @@ function clientDealScreen(){
   const controls=hidden?btn('Reveal','lanReveal','G'):ready?bn('You are ready. Waiting for the others…'):row(btn('Auto: color','byc'),btn('Auto: number','byn'))+btn("I'm ready",'lanReady','G');
   view(h(hidden?'Your cards are here':'Arrange your hand')
     +staticTable(centerDeckHtml(G.draw.length),i=>G.readyIds.includes(netPlayerId(G.p[i],i))?'Ready!':'Arranging…')
-    +`<div class="mid">${hand(G.p[0].h,hidden)}</div>${controls}${clientReconnectButton()}`,hidden?'facedown':'arrange');
+    +`<div class="mid">${hand(G.p[0].h,hidden)}</div>${controls}${clientConnectionStatus()}${clientReconnectButton()}`,hidden?'facedown':'arrange');
 }
 function hand(a,down){
   const per=Math.max(7,Math.ceil(a.length/3));let o='';
@@ -903,6 +1087,13 @@ function hand(a,down){
     o+=`<div class="fan">${r.map((x,j)=>{const st=`transform:rotate(${(j-(n-1)/2)*2}deg);${j<n-1?`margin-right:${step-88}px`:''}`;return down?back(st):c(x.k,x.v,st).replace('class="c "',`class="c ${x.id===sel?'sel':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="${CN[x.k]||'Wild'} ${x.v}"`)}).join('')}</div>`;
   }
   return `<div class="big rows">${o}</div>`;
+}
+function reorderHand(fromId,toId){
+  const cards=G.p[0].h,from=cards.findIndex(card=>card.id===fromId),to=cards.findIndex(card=>card.id===toId);
+  if(from<0||to<0||from===to)return;
+  cards.splice(to,0,...cards.splice(from,1));
+  if(NET.role==='client'&&at==='game')clientAction('order',{cardOrder:cards.map(card=>card.id)});
+  if(at==='game')draw();else arrange();
 }
 function arrange(){
   if(NET.role==='client')return clientDealScreen();
@@ -940,8 +1131,8 @@ function begin(resume=false){
     sndHeartbeat();
     HB=setInterval(()=>{if(at==='game'&&G.stack>0&&!G.paused)sndHeartbeat()},1150);
   }
-  if(G.turn&&(NET.role!=='host'||G.p[G.turn].isBot))T=setTimeout(bot,1600);
-  if(P.timer&&(NET.role==='host'||!G.turn))TI=setInterval(()=>{
+  if(G.turn&&NET.role!=='client'&&(NET.role!=='host'||G.p[G.turn].isBot))T=setTimeout(bot,1600);
+  if(P.timer&&(NET.role==='host'||NET.role==='solo'&&!G.turn))TI=setInterval(()=>{
     if(at!='game'||G.paused)return;
     if(--G.left<=0){
       if(P.out=='Dare'){buzz();G.msg='TIME! Dare: '+DARE[Math.abs(G.left)%3];G.left=P.timer;draw()}
@@ -982,17 +1173,23 @@ function draw(){
   keep();
   const h_=G.p[0].h,big=h_.length>14&&!G.turn&&!G.hide,who_=G.turn?nm(G.turn)+"'s turn":'Your turn';
   const note=/WRONG|CAUGHT|FALSE|TIME|UNNO/.test(G.msg)?G.msg:G.stack?`Stack +${G.stack}: play +${G.last==4?4:'2 or +4'} or draw ${G.stack}`:'';
-  const timerOn=NET.role==='client'?G.rules?.timer:P.timer,timerVisible=timerOn&&(NET.role==='host'||!G.turn),turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><span>${timerVisible?`<b id="tm">${clock(G.left)}</b>`:''}<span class="pause-btn" role="button" tabindex="0" data-a="pause" aria-label="Pause">||</span></span></div>`;
+  const timerOn=NET.role==='client'?G.rules?.timer:P.timer,timerVisible=timerOn&&(NET.role==='host'||!G.turn),pause=NET.role==='client'?'':`<span class="pause-btn" role="button" tabindex="0" data-a="pause" aria-label="Pause">||</span>`,turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><span>${timerVisible?`<b id="tm">${clock(G.left)}</b>`:''}${pause}</span></div>`;
   const gear=ras((x,y)=>{const d=Math.hypot(x-16,y-16);return d>=5&&(d<=11||d<=15&&(Math.atan2(y-16,x-16)/Math.PI*4+8.25)%1<.5)},24,'currentColor');
   const menu=`<div class="fab">${on.chat?`<div class="col menu ${on.pop?'new':''}">${['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].map(t=>btn(t,'say:'+t)).join('')}<div class="bt gear" role="button" tabindex="0" data-a="settings" aria-label="Settings">${gear}</div></div>`:''}${btn('...','chat')}</div>`;
   on.pop=0;
-  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+(NET.role==='client'&&G.paused?bn('Host paused the game'): '')+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R'))+(NET.role==='host'?btn('Invite player','invite','B'):'')+clientReconnectButton(),'game');
+  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+(NET.role==='client'&&G.paused?bn('Host paused the game'): '')+clientConnectionStatus()+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn(on.arrange?'Done':'Arrange','handArrange'),btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R'))+clientReconnectButton(),'game');
   A.querySelectorAll('.big4 path[stroke],.av.cur').forEach(e=>e.style.animationDelay=-(performance.now()%2400)+'ms');
 }
 
 const legal=x=>G.stack?x.v=='+4'||(x.v=='+2'&&G.last==2):x.k=='W'||x.k==G.col||x.v==G.pile.at(-1).v;
 const nxt=(i,n=1)=>{const o=[0,...G.seat];let j=o.indexOf(i);while(n){j=(j+G.dir+o.length)%o.length;if(!G.won.includes(o[j]))n--}return o[j]};
 function give(i,n){while(n--){if(!G.draw.length)G.draw=mix(G.pile.splice(0,G.pile.length-1));if(G.draw.length)G.p[i].h.push(G.draw.pop())}if(G.p[i].h.length>1&&G.pend===i)G.pend=null}
+function openWildPicker(id){
+  if(NET.role==='client')NET.wildCardId=id;
+  stop();G.wild=id;draw();at='wild';A.classList.add('wild');
+  A.insertAdjacentHTML('beforeend',`<div class="shade"></div><div class="picker">${h('Pick a color')}<div class="row">${Object.entries(CN).map(([k,v])=>btn(v,'col:'+k,k)).join('')}</div></div>`);
+  A.querySelector('.fab')?.remove();
+}
 function take(i){
   if(NET.role==='client'){
     if(G.paused)return toast('The host has paused the game.');
@@ -1003,6 +1200,7 @@ function take(i){
   let n=G.stack||1,had=G.p[i].h.length;
   give(i,n);snd([500],'triangle',.1,.14);G.msg=`${nm(i)} drew ${n}`;
   if(G.stack||had==G.p[i].h.length){G.stack=0;G.stackCards=0;G.turn=nxt(i)}
+  setNetEffect({type:'draw',playerId:netPlayerId(G.p[i],i),targetId:netPlayerId(G.p[i],i),count:n});
   begin();
   const dEl=A.querySelector('[data-a="draw"]'),sEl=$('#s'+i);
   if(dEl&&sEl){
@@ -1023,19 +1221,17 @@ function play(i,id,col){
     const card=G.p[0].h.find(x=>x.id===id);
     if(!card)return;
     if(card.k==='W'&&!col){
-      stop();G.wild=id;draw();at='wild';A.classList.add('wild');
-      A.insertAdjacentHTML('beforeend',`<div class="shade"></div><div class="picker">${h('Pick a color')}<div class="row">${Object.entries(CN).map(([k,v])=>btn(v,'col:'+k,k)).join('')}</div></div>`);
-      A.querySelector('.fab')?.remove();return;
+      openWildPicker(id);return;
     }
     if(!legal(card))return toast('That card cannot be played.');
-    A.classList.remove('wild');at='game';G.wild=null;
+    A.classList.remove('wild');at='game';G.wild=null;NET.wildCardId=null;
     clientAction('play',{cardId:id,...(col?{color:col}:{})});
     draw();return;
   }
   let p=G.p[i],k=p.h.findIndex(x=>x.id===id),x=p.h[k];if(!x)return;
   if(G.turn!=i)return toast('Not your turn');
   if(!legal(x)){sel=null;snd([110,90]);buzz();G.msg='WRONG CARD! It snaps back';draw();$(`[data-id="${id}"]`)?.animate([{translate:'0 -90px'},{translate:'0 0'}],{duration:300,easing:'steps(6)'});return}
-  if(x.k=='W'&&!col){stop();G.wild=id;draw();at='wild';A.classList.add('wild');A.insertAdjacentHTML('beforeend',`<div class="shade"></div><div class="picker">${h('Pick a color')}<div class="row">${Object.entries(CN).map(([k,v])=>btn(v,'col:'+k,k)).join('')}</div></div>`);A.querySelector('.fab')?.remove();return}
+  if(x.k=='W'&&!col){openWildPicker(id);return}
   A.classList.remove('wild');at='game';
   const sEl=$('#s'+i),from=sEl&&local(sEl);
   G.lp=i;p.h.splice(k,1);G.pile.push(x);G.col=col||x.k;G.pend=null;sel=null;
@@ -1049,7 +1245,7 @@ function play(i,id,col){
     if(!P.stack){let v=nxt(i);fxTarget=v;give(v,G.stack);G.stack=0;G.stackCards=0;skip=true}
     else fxTarget=nxt(i);
   }
-  if(p.h.length==1){G.pend=i;if(i&&Math.random()<.7){G.pend=null;G.msg=nm(i)+': UNNO!';snd([523,659,784]);showBubble(i,'UNNO!')}}
+  if(p.h.length==1){G.pend=i;if(p.isBot&&Math.random()<.7){G.pend=null;G.msg=nm(i)+': UNNO!';snd([523,659,784]);showBubble(i,'UNNO!')}}
   if(!p.h.length){
     G.won.push(i);snd([523,659,784,1046]);
     let over=G.p.length==2||G.p.length-G.won.length<2;
@@ -1057,6 +1253,11 @@ function play(i,id,col){
     G.turn=nxt(i,skip?2:1);G.continue=i;stop();keep();return view(winnerScreen(i),'continue')
   }
   G.turn=nxt(i,skip?2:1);if(!G.turn)buzz();
+  setNetEffect({
+    type:'play',playerId:netPlayerId(p,i),targetId:fxTarget==null?null:netPlayerId(G.p[fxTarget],fxTarget),
+    cardColor:x.k==='W'?(col||G.col):x.k,cardValue:x.v,color:G.col,
+    special:skip||x.v==='Rev'||x.v[0]==='+'||x.v==='W'?x.v:''
+  });
   begin();
   if(skip||x.v=='Rev'||x.v[0]=='+'||x.v=='W')setTimeout(()=>sndSpecial(x.v),130);
   if(!G.turn&&G.stack===0)setTimeout(()=>snd([880,1175],'triangle',.09,.1),480);
@@ -1113,15 +1314,19 @@ function newGame(dealer){
     seat=[...Array(P.max-1)].map((_,i)=>i+1);
   }
   G={p:players,seat,draw:deck(),pile:[],turn:0,dir:1,won:[],stack:0,stackCards:0,pend:null,sh:10,play:0,msg:'',dealer,room:NET.role==='host'?NET.room:undefined,gameOver:false,continue:null};
+  bubbles={};bubbleTokens={};NET.fx=null;NET.seenFxId='';on.arrange=false;
 }
 function startRematch(useLoser){
   const dealer=useLoser&&P.loser?G.loser:0;
   newGame(dealer);
-  if(dealer){G.p.forEach(p=>p.h=G.draw.splice(0,7));toast(nm(dealer)+' dealt');NET.role==='host'?facedown():arrange()}
+  if(dealer&&NET.role==='host'&&G.p[dealer]?.netId&&G.p[dealer].connected!==false&&!G.p[dealer].isBot){
+    G.sh=10;at='shuffle';shuffle();
+  }
+  else if(dealer){G.p.forEach(p=>p.h=G.draw.splice(0,7));toast(nm(dealer)+' dealt');NET.role==='host'?facedown():arrange()}
   else toGather();
 }
 const toGather=()=>loose('Gather the deck',18,shuffle);
-function settings(){if(at==='game'&&NET.role!=='client')G.paused=1;stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
+function settings(){if(at==='game'&&NET.role!=='client'){G.paused=1;netPublishState()}stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
 
 function pauseGame(){
   if(at!=='game')return;
@@ -1196,8 +1401,8 @@ function act(a){
     },
     prof:()=>{NET.profileReturn=at;profile()},
     photo:()=>$('#photoIn').click(),
-    outfit:async()=>{P.outfit=((P.outfit|0)+1)%4;if(rawSelfie){$('#aiLoadTxt').textContent='Updating outfit...';$('#aiLoad').hidden=false;try{P.aiAvatar=await makeBobblehead(rawSelfie,P.outfit)}catch(e){}$('#aiLoad').hidden=true}keep();profile()},
-    clearav:()=>{P.aiAvatar=null;P.figure=null;rawSelfie=null;keep();profile()},
+    outfit:async()=>{P.outfit=((P.outfit|0)+1)%4;if(rawSelfie){$('#aiLoadTxt').textContent='Updating outfit...';$('#aiLoad').hidden=false;try{P.aiAvatar=await makeBobblehead(rawSelfie,P.outfit);syncLocalLanAvatar()}catch(e){toast('Could not update bobblehead outfit.')}finally{$('#aiLoad').hidden=true}}keep();profile()},
+    clearav:()=>{P.aiAvatar=null;P.figure=null;rawSelfie=null;syncLocalLanAvatar();keep();profile()},
     avc:()=>{P.name=$('#nm')?.value||P.name;P.avColor=v;keep();profile()},
     profileBack:()=>NET.profileReturn==='lanCreate'?createRoomScreen():NET.profileReturn==='lanJoin'?joinRoomScreen():setup(),
     save:()=>{P.name=$('#nm').value.replace(/[<>&"]/g,'').trim()||'Ikaw';keep();NET.profileReturn==='lanCreate'?createRoomScreen():NET.profileReturn==='lanJoin'?joinRoomScreen():setup()},
@@ -1232,8 +1437,11 @@ function act(a){
       toGather();
     },
     shake,p:()=>deal(+v),arrange,
-    byc:()=>{G.p[0].h.sort((x,y)=>(x.k+x.v).localeCompare(y.k+y.v));arrange()},
-    byn:()=>{G.p[0].h.sort((x,y)=>x.v.localeCompare(y.v));arrange()},
+    lanShuffle:()=>clientAction('shuffle'),
+    lanDeal:()=>clientAction('deal',{playerId:v}),
+    byc:()=>{G.p[0].h.sort((x,y)=>(x.k+x.v).localeCompare(y.k+y.v));if(at==='game'){if(NET.role==='client')clientAction('order',{cardOrder:G.p[0].h.map(card=>card.id)});draw()}else arrange()},
+    byn:()=>{G.p[0].h.sort((x,y)=>x.v.localeCompare(y.v));if(at==='game'){if(NET.role==='client')clientAction('order',{cardOrder:G.p[0].h.map(card=>card.id)});draw()}else arrange()},
+    handArrange:()=>{on.arrange=!on.arrange;sel=null;draw()},
     start,
     lanReveal:()=>{if(NET.role==='client'){NET.handHidden=false;G.hide=false;clientDealScreen()}else arrange()},
     lanReady:start,
@@ -1289,8 +1497,10 @@ document.onpointerup=document.onpointercancel=e=>{
     else if(el.dataset.m){const o=t?.closest('[data-m]');if(dragged&&o)swap(+el.dataset.m,+o.dataset.m)}
     else if(e.type=='pointerup'){
       const id=+el.dataset.id;
-      if(at=='arrange'){const o=t?.closest('[data-id]'),a=G.p[0].h;if(o){const f=a.findIndex(x=>x.id==id),to=a.findIndex(x=>x.id==+o.dataset.id);a.splice(to,0,...a.splice(f,1));arrange()}}
-      else if(at=='game'){if(d.y-e.clientY>40*K)play(0,id);else{sel=sel===id?null:id;draw()}}
+      if(at=='arrange'||at==='game'&&on.arrange){
+        const o=t?.closest('[data-id]');
+        if(o)reorderHand(id,+o.dataset.id);
+      }else if(at=='game'){if(d.y-e.clientY>40*K)play(0,id);else{sel=sel===id?null:id;draw()}}
     }
   }
   setTimeout(()=>dragged=0);
