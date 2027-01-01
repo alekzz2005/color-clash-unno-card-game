@@ -53,9 +53,13 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 /* Discard pile history & stacking visual */
 .hit{position:relative;width:66px;height:98px}
 .hit .c{box-shadow:0 0 0 1px #111,0 3px 6px #0008}
-.hit .c.top-card{box-shadow:0 0 0 3px var(--B),0 0 18px 6px var(--B)}
+.hit .c.top-card{position:relative;z-index:15;box-shadow:0 0 0 3px var(--B),0 0 18px 6px var(--B)}
 .hit .c.under-card{position:absolute;left:0;top:0;pointer-events:none;filter:brightness(.88)}
-.stack-badge{position:absolute;right:-10px;top:-10px;z-index:20;background:var(--R);color:#fff;border:2px solid #fff;border-radius:8px;padding:2px 6px;font-size:10px;box-shadow:0 2px 6px #000a;pointer-events:none}
+.stack-badge{position:absolute;right:-10px;top:-10px;z-index:25;background:var(--R);color:#fff;border:2px solid #fff;border-radius:8px;padding:2px 6px;font-size:10px;box-shadow:0 2px 6px #000a;pointer-events:none}
+.pause-btn{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border:2px solid currentColor;border-radius:6px;font-size:9px;cursor:pointer;margin-left:8px}
+.draw-pop{position:absolute;top:-14px;left:50%;translate:-50%;z-index:70;background:var(--Y);color:#111;border:2px solid #111;border-radius:8px;padding:3px 7px;font-family:P;font-size:9px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #0006;animation:drawPop 1.4s ease-out forwards}
+@keyframes drawPop{0%{opacity:0;transform:translateY(8px) scale(.7)}18%{opacity:1;transform:translateY(-4px) scale(1.1)}80%{opacity:1;transform:translateY(-14px) scale(1)}100%{opacity:0;transform:translateY(-22px) scale(.9)}}
+textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:vertical}
 
 /* Center deck stack during deal */
 .deck-stack{position:relative;width:66px;height:98px}
@@ -107,7 +111,7 @@ dialog.sheet>*{margin:8px 0}
 <div id="toast" class="bx" role="status" hidden></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const AVATAR_COLORS = ['#fde68a','#fed7aa','#fecdd3','#f5d0fe','#ddd6fe','#bfdbfe','#a7f3d0','#bbf7d0'];
@@ -141,7 +145,7 @@ const ras=(f,px,col='')=>{
 
 const who={Ikaw:1,Ben:1,Carla:1,Dodong:1,Ella:1,BOTBOT:1,Fe:'R',Gio:'B'};
 const $=s=>document.querySelector(s),A=$('#app'),BOTS=['Ben','Carla','Dodong','Ella','BOTBOT','Fe','Gio'],CN={R:'Red',B:'Blue',G:'Green',Y:'Yellow'};
-let P={name:'',col:'Y',avColor:'#fde68a',aiAvatar:null,figure:null,outfit:0,av:0,max:4,stack:1,timer:30,out:'Auto-draw',inu:1,loser:1,sfx:1,vib:1,wake:1,light:0};
+let P={name:'',col:'Y',avColor:'#fde68a',aiAvatar:null,figure:null,outfit:0,av:0,max:4,stack:1,timer:30,out:'Auto-draw',inu:1,loser:1,sfx:1,bgm:1,vib:1,wake:1,light:0};
 try{Object.assign(P,JSON.parse(localStorage.unnoP))}catch(e){}
 try{
   // Share/import profile from Huli Ka Balbon if UNNO profile is still blank
@@ -255,6 +259,62 @@ function sndHeartbeat(){
   try{[0,.22].forEach((off,idx)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+off;o.type='sine';o.frequency.setValueAtTime(idx?70:90,t);o.frequency.exponentialRampToValueAtTime(36,t+.14);v.gain.setValueAtTime(idx?.18:.24,t);v.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}
 }
 ['pointerdown','touchend','click','keydown'].forEach(n=>addEventListener(n,wakeAudio,{capture:true,passive:true}));
+const TRACKS=[
+  {ms:272,wave:'sawtooth',bass:[110,0,110,130.81,110,0,146.83,138.59],chord:[220,261.63,329.63]},
+  {ms:320,wave:'triangle',bass:[130.81,0,164.81,0,196,0,164.81,0],chord:[261.63,329.63,392]},
+  {ms:250,wave:'sine',bass:[146.83,146.83,0,174.61,0,196,174.61,0],chord:[293.66,349.23,440]},
+  {ms:360,wave:'sine',bass:[87.31,0,0,130.81,110,0,0,98],chord:[174.61,220,329.63]},
+  {ms:290,wave:'triangle',bass:[98,123.47,146.83,164.81,196,164.81,146.83,123.47],chord:[246.94,293.66,392]},
+  {ms:300,wave:'square',bass:[82.41,0,98,0,82.41,123.47,0,116.54],chord:[164.81,196,246.94]}
+];
+let bgmIv=null,bgmNext=null,bgmGain=null,bgmStep=0,trackIdx=Math.floor(Math.random()*6);
+function stopBgm(){
+  if(bgmNext){clearTimeout(bgmNext);bgmNext=null}
+  if(bgmIv){clearInterval(bgmIv);bgmIv=null}
+  if(bgmGain){try{bgmGain.disconnect()}catch(e){}bgmGain=null}
+}
+function startBgm(){
+  stopBgm();
+  if(!P.bgm||!P.sfx)return;
+  wakeAudio();
+  if(!ac||ac.state!=='running')return;
+  try{
+    const comp=ac.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-18,ac.currentTime);
+    comp.knee.setValueAtTime(12,ac.currentTime);
+    comp.ratio.setValueAtTime(8,ac.currentTime);
+    comp.attack.setValueAtTime(.003,ac.currentTime);
+    comp.release.setValueAtTime(.15,ac.currentTime);
+    bgmGain=ac.createGain();
+    bgmGain.gain.setValueAtTime(.32,ac.currentTime);
+    comp.connect(bgmGain);bgmGain.connect(ac.destination);
+    const tr=TRACKS[trackIdx%TRACKS.length];bgmStep=0;
+    const step=()=>{
+      if(!P.bgm||!P.sfx||!ac||!bgmGain)return;
+      const now=ac.currentTime,idx=bgmStep%8,freq=tr.bass[idx];
+      if(freq>0){
+        const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+        o.type=tr.wave;o.frequency.setValueAtTime(freq,now);
+        f.type='lowpass';f.frequency.setValueAtTime(420,now);
+        g.gain.setValueAtTime(.42,now);g.gain.exponentialRampToValueAtTime(.001,now+.24);
+        o.connect(f);f.connect(g);g.connect(comp);o.start(now);o.stop(now+.26);
+      }
+      const hat=ac.createOscillator(),hg=ac.createGain();
+      hat.type='square';hat.frequency.setValueAtTime(idx%2===0?5200:3800,now);
+      hg.gain.setValueAtTime(idx%2===0?.08:.04,now);hg.gain.exponentialRampToValueAtTime(.001,now+.04);
+      hat.connect(hg);hg.connect(comp);hat.start(now);hat.stop(now+.045);
+      if(idx===0)tr.chord.forEach(cf=>{
+        const co=ac.createOscillator(),cg=ac.createGain();
+        co.type='triangle';co.frequency.setValueAtTime(cf,now);
+        cg.gain.setValueAtTime(.09,now);cg.gain.exponentialRampToValueAtTime(.001,now+.9);
+        co.connect(cg);cg.connect(comp);co.start(now);co.stop(now+.92);
+      });
+      bgmStep++;
+      if(bgmStep===96){trackIdx++;bgmNext=setTimeout(()=>{if(bgmIv)startBgm()},tr.ms)}
+    };
+    step();bgmIv=setInterval(step,tr.ms);
+  }catch(e){}
+}
 const buzz=(ms=120)=>P.vib&&navigator.vibrate&&navigator.vibrate(ms);
 const stop=()=>{clearTimeout(T);clearInterval(TI);clearInterval(HB);A.classList.remove('nervous-screen')};
 
@@ -364,9 +424,9 @@ const seats=['Ikaw','Ben','Carla','Dodong'];
 const pl=(n,x,y,num,note='')=>`<div class="p" style="left:${x}px;top:${y}px">${av(n,4)}<b>${n}</b>${num?`<div class="row" style="gap:0">${back('','sm').repeat(Math.min(num,4))}<b style="margin-left:9px">${num}</b></div>`:''}<span>${note}</span></div>`;
 
 function home(){
-  stop();bubbles={};
+  stop();stopBgm();bubbles={};
   view(`<div class="mid col">${ct(row(c('R','U','transform:rotate(-12deg)'),c('Y','N'),c('G','N'),c('B','O','transform:rotate(12deg)')))}${h('UNNO')}${btn('Create room','create','R')}${btn('Join room','join','B')}${btn('Solo vs bots','solo','G')}${btn('Pass & play','pass')}${btn('How to play','how')}${btn('Leaderboard','board')}</div>`
-    +row(btn(P.light?'Dark':'Light','theme'),btn('SFX '+(P.sfx?'on':'off'),'sfx'),btn('BGM on','bgm'))
+    +row(btn(P.light?'Dark':'Light','theme'),btn('SFX '+(P.sfx?'on':'off'),'sfx'),btn('BGM '+(P.bgm?'on':'off'),'bgm'))
     +`<div class="foot-links">${btn(`v${VERSION} Updates`,'updates')}${btn('Install app','install')}${btn('About','about')}${btn('Report','report')}</div>`,'home');
 }
 function preview(title,body){
@@ -451,15 +511,16 @@ function arrange(){
 
 function start(){let i=G.draw.findIndex(x=>/^\d$/.test(x.v));G.pile=G.draw.splice(i,1);G.col=G.pile[0].k;G.stackCards=0;G.play=1;G.msg='You go first';begin()}
 function begin(){
-  stop();G.left=P.timer;draw();
+  stop();G.paused=0;G.left=P.timer;draw();
+  if(P.bgm&&P.sfx&&!bgmIv)startBgm();
   if(G.stack>0&&!G.won.includes(G.turn)){
     if(G.turn===0)A.classList.add('nervous-screen');
     sndHeartbeat();
-    HB=setInterval(()=>{if(at==='game'&&G.stack>0)sndHeartbeat()},1150);
+    HB=setInterval(()=>{if(at==='game'&&G.stack>0&&!G.paused)sndHeartbeat()},1150);
   }
   if(G.turn)T=setTimeout(bot,1600);
   else if(P.timer)TI=setInterval(()=>{
-    if(at!='game')return;
+    if(at!='game'||G.paused)return;
     if(--G.left<=0){
       if(P.out=='Dare'){buzz();G.msg='TIME! Dare: '+DARE[G.left*-1%3];G.left=P.timer;draw()}
       else take(0);
@@ -478,7 +539,8 @@ function renderDiscardStack(){
     const rot=((card.id*17)%15)-7;
     const dx=isStacked?(-fromTop*9):((card.id*11)%7)-3;
     const dy=isStacked?(-fromTop*10):((card.id*7)%7)-3;
-    const st=isTop?'':`transform:translate(${dx}px,${dy}px) rotate(${rot}deg);z-index:${idx}`;
+    const z=idx-(len-show)+1;
+    const st=isTop?'':`transform:translate(${dx}px,${dy}px) rotate(${rot}deg);z-index:${z}`;
     html+=c(isTop&&card.k==='W'?G.col:card.k,card.v,st,isTop?'top-card':'under-card');
   }
   if(G.stack>0)html+=`<span class="stack-badge">+${G.stack}</span>`;
@@ -498,7 +560,7 @@ function draw(){
   keep();
   const h_=G.p[0].h,big=h_.length>14&&!G.turn&&!G.hide,who_=G.turn?nm(G.turn)+"'s turn":'Your turn';
   const note=/WRONG|CAUGHT|FALSE|TIME|UNNO/.test(G.msg)?G.msg:G.stack?`Stack +${G.stack}: play +${G.last==4?4:'2 or +4'} or draw ${G.stack}`:'';
-  const turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><b ${!G.turn&&P.timer?`id="tm">${clock(G.left)}`:'>'}</b></div>`;
+  const turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><span>${!G.turn&&P.timer?`<b id="tm">${clock(G.left)}</b>`:''}<span class="pause-btn" role="button" tabindex="0" data-a="pause" aria-label="Pause">||</span></span></div>`;
   const gear=ras((x,y)=>{const d=Math.hypot(x-16,y-16);return d>=5&&(d<=11||d<=15&&(Math.atan2(y-16,x-16)/Math.PI*4+8.25)%1<.5)},24,'currentColor');
   const menu=`<div class="fab">${on.chat?`<div class="col menu ${on.pop?'new':''}">${['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].map(t=>btn(t,'say:'+t)).join('')}<div class="bt gear" role="button" tabindex="0" data-a="settings" aria-label="Settings">${gear}</div></div>`:''}${btn('...','chat')}</div>`;
   on.pop=0;
@@ -516,7 +578,14 @@ function take(i){
   if(G.stack||had==G.p[i].h.length){G.stack=0;G.stackCards=0;G.turn=nxt(i)}
   begin();
   const dEl=A.querySelector('[data-a="draw"]'),sEl=$('#s'+i);
-  if(dEl&&sEl)for(let m=0;m<Math.min(n,4);m++)setTimeout(()=>fly(dEl,sEl),m*70);
+  if(dEl&&sEl){
+    const step=Math.min(60,Math.max(25,Math.floor(420/n)));
+    for(let m=0;m<n;m++)setTimeout(()=>fly(dEl,sEl),m*step);
+    if(n>1){
+      const pop=document.createElement('div');pop.className='draw-pop';pop.textContent=`+${n} CARDS!`;
+      sEl.append(pop);setTimeout(()=>pop.remove(),1400);
+    }
+  }
 }
 
 function play(i,id,col){
@@ -575,13 +644,27 @@ function loser(){
 }
 function newGame(dealer){G={p:['Ikaw',...BOTS.slice(0,P.max-1)].map(k=>({k,h:[]})),seat:[...Array(P.max-1)].map((_,i)=>i+1),draw:deck(),pile:[],turn:0,dir:1,won:[],stack:0,stackCards:0,pend:null,sh:10,play:0,msg:'',dealer}}
 const toGather=()=>loose('Gather the deck',18,shuffle);
-function settings(){stop();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music','Not yet','bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
+function settings(){stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
+
+function pauseGame(){
+  if(at!=='game')return;
+  G.paused=1;stop();stopBgm();
+  const d=document.createElement('dialog');d.className='sheet';
+  d.innerHTML=`<h3>Game Paused</h3><div class="col"><div class="bt G" id="pRes">Resume</div><div class="bt" id="pSet">Settings</div><div class="bt Y" id="pRe">Restart round</div><div class="bt R" id="pHome">Quit to Home</div></div>`;
+  d.querySelector('#pRes').onclick=()=>{d.close();begin()};
+  d.querySelector('#pSet').onclick=()=>{d.close();settings()};
+  d.querySelector('#pRe').onclick=()=>{d.close();act('again:0')};
+  d.querySelector('#pHome').onclick=()=>{d.close();home()};
+  d.oncancel=e=>{e.preventDefault();d.close();begin()};
+  d.onclose=()=>d.remove();
+  document.body.append(d);d.showModal();
+}
 
 // ==================== PWA UPDATES, INSTALL & ABOUT ====================
 function showSheet(title,html){
   const d=document.createElement('dialog');d.className='sheet';
-  d.innerHTML=`<h3>${title}</h3><div>${html}</div><div class="bt" role="button" tabindex="0">Close</div>`;
-  d.querySelector('.bt').onclick=()=>d.close();
+  d.innerHTML=`<h3>${title}</h3><div>${html}</div><div class="bt sheet-close" role="button" tabindex="0">Close</div>`;
+  d.querySelector('.sheet-close').onclick=()=>d.close();
   d.onclose=()=>d.remove();
   document.body.append(d);d.showModal();return d;
 }
@@ -662,16 +745,27 @@ function act(a){
     col:()=>play(0,G.wild,v),
     go:begin,
     again:()=>{let d=+v&&P.loser?G.loser:0;newGame(d);if(d){G.p.forEach(p=>p.h=G.draw.splice(0,7));toast(nm(d)+' dealt');arrange()}else toGather()},
-    settings,backg:begin,
+    settings,backg:begin,pause:pauseGame,
     theme:()=>{flip('light');at=='settings'?settings():home()},
-    sfx:()=>{flip('sfx');at=='settings'?settings():home()},
+    sfx:()=>{flip('sfx');if(!P.sfx)stopBgm();at=='settings'?settings():home()},
     vib:()=>{flip('vib');settings()},
     wk:()=>{flip('wake');if(!P.wake)lock?.release();settings()},
-    bgm:()=>toast('Music not working yet'),
+    bgm:()=>{flip('bgm');if(!P.bgm)stopBgm();at=='settings'?settings():home()},
     updates:async()=>showSheet(`What's new (v${VERSION})`,await loadChangelog(false)),
     install:installApp,
     about:()=>showSheet('About UNNO',`<p style="font-size:13px">Created by <b>Alekzz</b> (Alexander Jr. Binagatan). Pinoy barkada card game built for offline PWA play.</p><div class="col" style="margin-top:10px"><a class="bt B" style="text-decoration:none;color:#111" href="${CREATOR_PORTFOLIO}" target="_blank" rel="noopener">Portfolio</a><a class="bt" style="text-decoration:none;color:var(--tx)" href="${CREATOR_FB}" target="_blank" rel="noopener">Facebook</a></div>`),
-    report:()=>showSheet('Report / Suggest',`<p style="font-size:13px">Found a bug or have a house rule idea? Send feedback on GitHub or Facebook!</p><p style="font-size:11px;opacity:.7;margin-top:6px">UNNO v${VERSION}</p>`)
+    report:()=>{
+      const d=showSheet('Report a problem or idea',`<textarea class="bx" id="repTxt" rows="5" placeholder="What went wrong, or what should we add?"></textarea><div class="bt G" id="repSend" style="margin-top:8px">Send</div>`);
+      d.querySelector('#repSend').onclick=async()=>{
+        const v=d.querySelector('#repTxt').value.trim();if(!v)return;
+        const body=`${v}\n\nUNNO Version ${VERSION}\n${navigator.userAgent}`;
+        try{
+          if(navigator.share)await navigator.share({text:body});
+          else{await navigator.clipboard.writeText(body);toast('Copied. Send it to Alekzz.')}
+          d.close();
+        }catch(e){}
+      };
+    }
   }[k]||(()=>{}))();
 }
 

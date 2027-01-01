@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.1.1",
+    "date": "Jan 1, 2027",
+    "changes": [
+      "Fixed Close button in Install UNNO and About dialogs",
+      "Updated Report / Suggest dialog to match Huli Ka Balbon",
+      "Added Pause game button and pause menu during matches",
+      "Fixed discard pile z-index so the newly thrown top card always displays on top",
+      "Show actual number of cards drawn (+N CARDS! badge and full card fly animation) on +2, +4, and stacks",
+      "Implemented 6-track procedural Web Audio BGM with Home and Settings toggle"
+    ]
+  },
+  {
     "version": "1.1.0",
     "date": "Jan 1, 2027",
     "changes": [
