@@ -1,5 +1,5 @@
 // Raise VERSION (here and in index.html) and add to changelog.json on every release
-const VERSION = '1.1.2', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
+const VERSION = '1.1.3', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'changelog.json'];
 
 self.addEventListener('install', e => {

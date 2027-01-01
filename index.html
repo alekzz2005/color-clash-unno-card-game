@@ -74,8 +74,8 @@ textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:
 /* Quick callout speech bubble pointing to speaker */
 .bubble{position:absolute;bottom:100%;left:50%;translate:-50% -6px;background:var(--ln);color:var(--bg);padding:5px 8px;border-radius:8px;font-size:8px;white-space:nowrap;z-index:65;box-shadow:0 3px 0 #0006;pointer-events:none;animation:bubblePop .2s ease-out}
 .bubble::after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:6px solid transparent;border-top-color:var(--ln)}
-#app .tb .p[style*="top:0px"] .bubble{top:100%;bottom:auto;translate:-50% 6px}
-#app .tb .p[style*="top:0px"] .bubble::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ln)}
+#app .tb .p.top-seat .bubble{position:relative;top:auto;bottom:auto;left:auto;right:auto;align-self:center;translate:0;width:max-content;max-width:80px;white-space:normal;text-align:center;margin:10px 0}
+#app .tb .p.top-seat .bubble::after{top:auto;bottom:100%;left:50%;right:auto;translate:-50% 0;border-top-color:transparent;border-bottom-color:var(--ln)}
 #s1 .bubble{left:10%;translate:0 -6px}#s1 .bubble::after{left:22px;translate:0}
 #s3 .bubble,#s2 .bubble{left:auto;right:0;translate:0 -6px}#s3 .bubble::after,#s2 .bubble::after{left:auto;right:18px;translate:0}
 #s2 .bubble{left:50%;right:auto;translate:-50% -6px}#s2 .bubble::after{left:50%;right:auto;translate:-50% 0}
@@ -113,7 +113,7 @@ dialog.sheet>*{margin:8px 0}
 <div id="toast" class="bx" role="status" hidden></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const AVATAR_COLORS = ['#fde68a','#fed7aa','#fecdd3','#f5d0fe','#ddd6fe','#bfdbfe','#a7f3d0','#bbf7d0'];
@@ -234,7 +234,7 @@ function showBubble(i,text){
   const seatEl=$('#s'+i);
   if(seatEl){
     seatEl.querySelector('.bubble')?.remove();
-    seatEl.insertAdjacentHTML('beforeend',`<div class="bubble">${esc(text)}</div>`);
+    seatEl.querySelector('.av')?.insertAdjacentHTML('afterend',`<div class="bubble">${esc(text)}</div>`);
   }
   bubbles['t'+i]=setTimeout(()=>{
     delete bubbles[i];
@@ -450,15 +450,15 @@ function setup(){
 function deck(){let d=[],n=0,add=(k,v)=>d.push({k,v,id:n++});for(const k in CN){add(k,'0');for(const v of '1 2 3 4 5 6 7 8 9 Skip Rev +2'.split(' ')){add(k,v);add(k,v)}}for(let i=0;i<4;i++){add('W','W');add('W','+4')}return mix(d)}
 const mix=d=>{for(let i=d.length;--i>0;){let j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d};
 const ring=(n,k='',p=4,badge='')=>av(n,p).replace('class="av"',`class="av ${k}"`).replace('</div>',badge+'</div>');
-const XY=[[[118,0]],[[0,50],[236,50]],[[0,108],[118,0],[236,108]],[[0,165],[50,0],[186,0],[236,165]],[[0,190],[0,40],[118,0],[236,40],[236,190]],[[0,205],[0,90],[62,0],[174,0],[236,90],[236,205]],[[0,220],[0,110],[0,0],[118,0],[236,0],[236,110],[236,220]]];
+const XY=[[[118,0]],[[0,50],[236,50]],[[0,140],[118,0],[236,140]],[[0,165],[64,0],[168,0],[236,165]],[[0,238],[0,132],[118,0],[236,132],[236,238]],[[0,245],[0,135],[74,0],[162,0],[236,135],[236,245]],[[0,240],[0,140],[16,0],[118,0],[220,0],[236,140],[236,240]]];
 const spots=()=>[[118,252],...XY[G.seat.length-1]];
 
 function seat(i,x,y,{k='',note='',count=1,a=''}={}){
   const p=G.p[i],out=G.won.includes(i),one=!out&&p.h.length===1;
-  const cls=`${k}${one?' uno-warn':''}`;
+  const cls=`${k}${one?' uno-warn':''}`,top=y===0?' top-seat':'';
   const badge=one?`<span class="uno-tag">1 CARD!</span>`:'';
   const bbl=bubbles[i]?`<div class="bubble">${esc(bubbles[i])}</div>`:'';
-  return `<div class="p ${G.p.length>4?'s':''} ${out?'out':''}" id="s${i}" ${a} style="left:${x}px;top:${y}px">${ring(i?'': 'Ikaw',cls,G.p.length>4?3:4,badge)}${bbl}<b>${i?nm(i):'You'}</b>${count&&i&&p.h.length?`<div class="row" style="gap:0">${back('','sm').repeat(Math.min(p.h.length,4))}<b style="margin-left:9px">${out?'Out':p.h.length}</b></div>`:''}<span>${out?'OUT':note}</span></div>`;
+  return `<div class="p ${G.p.length>4?'s':''} ${out?'out':''}${top}" id="s${i}" ${a} style="left:${x}px;top:${y}px">${ring(i?'': 'Ikaw',cls,G.p.length>4?3:4,badge)}${bbl}<b>${i?nm(i):'You'}</b>${count&&i&&p.h.length?`<div class="row" style="gap:0">${back('','sm').repeat(Math.min(p.h.length,4))}<b style="margin-left:9px">${out?'Out':p.h.length}</b></div>`:''}<span>${out?'OUT':note}</span></div>`;
 }
 
 // Static circular table arrangement shared between facedown & arrange
