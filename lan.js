@@ -153,14 +153,98 @@
     }
   }
 
+  async function openScannerCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS. You can paste a room QR code instead.');
+    const videoConstraints = { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+    let stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+    const currentTrack = stream.getVideoTracks()[0];
+    let currentDeviceId = '';
+    try {
+      currentDeviceId = currentTrack?.getSettings?.().deviceId || '';
+    } catch (error) { console.warn('Could not identify the active camera.', error); }
+    let cameras;
+    try { cameras = (await navigator.mediaDevices.enumerateDevices()).filter(device => device.kind === 'videoinput' && device.deviceId); }
+    catch (error) {
+      console.warn('Could not inspect camera labels; using the default rear camera.', error);
+      return stream;
+    }
+    const currentLabel = cameras.find(device => device.deviceId === currentDeviceId)?.label || '';
+    const isUltraWide = label => /ultra[\s-]?wide|0[.,]5\s*x|macro|telephoto/i.test(label);
+    const isFront = label => /front|selfie|user facing/i.test(label);
+    const alternatives = cameras.filter(device => device.deviceId !== currentDeviceId && !isFront(device.label) && !isUltraWide(device.label));
+    const preferred = alternatives.find(device => /\b(main|standard|1x|wide)\b/i.test(device.label)) || (isUltraWide(currentLabel) ? alternatives[0] : null);
+    if (preferred) {
+      const preferredConstraints = { video: { deviceId: { exact: preferred.deviceId }, width: videoConstraints.width, height: videoConstraints.height }, audio: false };
+      try {
+        const preferredStream = await navigator.mediaDevices.getUserMedia(preferredConstraints);
+        stream.getTracks().forEach(track => track.stop());
+        return preferredStream;
+      } catch (error) {
+        if (!isUltraWide(currentLabel)) {
+          console.warn('Could not select the labeled standard rear camera; keeping the default camera.', error);
+          return stream;
+        }
+        stream.getTracks().forEach(track => track.stop());
+        try { return await navigator.mediaDevices.getUserMedia(preferredConstraints); }
+        catch (retryError) {
+          console.warn('Could not switch away from the ultra-wide camera; restoring the default rear camera.', retryError);
+          return await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+        }
+      }
+    }
+    return stream;
+  }
+
+  async function decodeQrImage(file) {
+    if (!file || (file.type && !file.type.startsWith('image/'))) throw new Error('Choose an image file containing a QR code.');
+    await loadScript(QR_SCANNER);
+    if (typeof window.jsQR !== 'function') throw new Error('The QR scanner did not initialize.');
+    let image, releaseImage = () => {};
+    if (typeof createImageBitmap === 'function') {
+      try {
+        image = await createImageBitmap(file);
+        releaseImage = () => image.close();
+      } catch (error) {
+        console.warn('Could not decode the QR photo as a bitmap; trying image loading instead.', error);
+      }
+    }
+    if (!image) {
+      const url = URL.createObjectURL(file);
+      image = new Image();
+      try {
+        await new Promise((resolve, reject) => {
+          image.onload = resolve;
+          image.onerror = () => reject(new Error('Could not open the selected image.'));
+          image.src = url;
+        });
+        releaseImage = () => URL.revokeObjectURL(url);
+      } catch (error) {
+        URL.revokeObjectURL(url);
+        throw error;
+      }
+    }
+    try {
+      const scale = Math.min(1, 2400 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      if (!context) throw new Error('Could not prepare the selected image for QR scanning.');
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      const result = window.jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: 'attemptBoth' });
+      if (!result?.data) throw new Error('No QR code was found. Choose a clearer, uncropped photo.');
+      return result.data;
+    } finally {
+      releaseImage();
+    }
+  }
+
   async function startScanner(video, onCode, onError, focusPoint) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS. You can paste a room QR code instead.');
     await loadScript(QR_SCANNER);
     if (typeof window.jsQR !== 'function') throw new Error('The QR scanner did not initialize.');
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
-      audio: false
-    });
+    const stream = await openScannerCamera();
     const track = stream.getVideoTracks()[0];
     let focusHideTimer;
     let capabilities = {};
@@ -265,6 +349,7 @@
   window.UNNO_LAN = {
     encodeSignal,
     decodeSignal,
+    decodeQrImage,
     qrSvg,
     createHostPeer,
     createClientPeer,

@@ -118,11 +118,12 @@ dialog.sheet>*{margin:8px 0}
 <input type="checkbox" id="lm" hidden>
 <input type="file" id="photoIn" accept="image/*" hidden>
 <input type="file" id="cameraIn" accept="image/*" capture="user" hidden>
+<input type="file" id="qrPhotoIn" accept="image/*" hidden>
 <div class="ph" id="app"></div>
 <div id="toast" class="bx" role="status" hidden></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.4';
+const VERSION = '1.2.5';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const REPORT_EMAIL = 'binagatanalexander2005@gmail.com';
@@ -681,9 +682,19 @@ function scanScreen(kind){
   view(h(kind==='offer'?'Scan host QR':'Scan player reply')+`<div class="lan-camera"><video id="lanVideo" playsinline muted></video><div class="focus-reticle" id="focusReticle" aria-hidden="true" hidden></div></div>`
     +ct('Tap the camera preview to focus. You can paste a code if camera access is unavailable.')
     +`<textarea class="signal" id="signalCode" rows="4" placeholder="Paste QR code text"></textarea>`
-    +btn('Use pasted code','useSignal','G'),'lanScan');
+    +row(btn('Use pasted code','useSignal','G'),btn('Upload QR photo','scanPhoto','Y')),'lanScan');
   const video=$('#lanVideo');
   if(!video||!window.UNNO_LAN)return toast('LAN QR tools are unavailable. Reload the app and try again.');
+  const photo=$('#qrPhotoIn');
+  photo.onchange=async()=>{
+    const file=photo.files?.[0];
+    if(!file)return;
+    try{
+      const code=await UNNO_LAN.decodeQrImage(file);
+      if(at==='lanScan'&&scanKind===kind)processSignal(kind,code);
+    }catch(error){toast(`Could not read QR photo: ${error.message||error}`)}
+    finally{photo.value=''}
+  };
   UNNO_LAN.startScanner(video,code=>{
     if(NET.stopScanner){NET.stopScanner();NET.stopScanner=null}
     processSignal(kind,code);
@@ -1564,6 +1575,7 @@ function act(a){
     prof:()=>{NET.profileReturn=at;profile()},
     photo:()=>$('#photoIn').click(),
     cameraPhoto:()=>$('#cameraIn').click(),
+    scanPhoto:()=>$('#qrPhotoIn').click(),
     shareInvite:()=>shareSignal(NET.inviteCode,'UNNO room invite'),
     shareAnswer:()=>shareSignal(NET.answerCode,'UNNO player reply'),
     outfit:async()=>{P.outfit=((P.outfit|0)+1)%4;if(rawSelfie){$('#aiLoadTxt').textContent='Updating outfit...';$('#aiLoad').hidden=false;try{P.aiAvatar=await makeBobblehead(rawSelfie,P.outfit);syncLocalLanAvatar()}catch(e){toast('Could not update bobblehead outfit.')}finally{$('#aiLoad').hidden=true}}keep();profile()},

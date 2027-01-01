@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.2.5",
+    "date": "Jan 2, 2027",
+    "changes": [
+      "Prefer a labeled main rear camera over an ultra-wide lens when available",
+      "Added QR scanning from a photo selected from the device gallery"
+    ]
+  },
+  {
     "version": "1.2.4",
     "date": "Jan 2, 2027",
     "changes": [
