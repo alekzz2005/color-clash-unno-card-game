@@ -2,7 +2,7 @@
   "id": "./",
   "name": "UNNO - Color Clash Card Game",
   "short_name": "UNNO",
-  "description": "Pixel-art Pinoy barkada color & number matching card game. Play solo vs bots offline or online.",
+  "description": "Pixel-art Pinoy barkada card game. Play solo offline or connect nearby phones in LAN multiplayer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

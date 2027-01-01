@@ -1,9 +1,26 @@
 // Raise VERSION (here and in index.html) and add to changelog.json on every release
-const VERSION = '1.1.3', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
-const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'changelog.json'];
+const VERSION = '1.2.0', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
+const FILES = ['./', 'index.html', 'lan.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'changelog.json'];
+const QR_LIBS = [
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
+  'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'
+];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
+  e.waitUntil(Promise.all([
+    caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))),
+    caches.open(LIBS).then(async c => {
+      for (const url of QR_LIBS) {
+        try {
+          const response = await fetch(new Request(url, { mode: 'cors', cache: 'reload' }));
+          if (!response.ok) throw new Error(`QR library returned ${response.status}`);
+          await c.put(url, response);
+        } catch (error) {
+          console.warn('Could not precache optional LAN QR support.', error);
+        }
+      }
+    })
+  ]));
 });
 
 self.addEventListener('activate', e => {
