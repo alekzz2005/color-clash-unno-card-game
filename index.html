@@ -61,9 +61,9 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .draw-pop{position:absolute;top:auto;bottom:-30px;left:50%;translate:-50%;z-index:70;background:var(--Y);color:#111;border:2px solid #111;border-radius:8px;padding:3px 7px;font-family:P;font-size:9px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #0006;animation:drawPop 1.4s ease-out forwards}
 @keyframes drawPop{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:1;transform:translateY(4px) scale(1.1)}80%{opacity:1;transform:translateY(12px) scale(1)}100%{opacity:0;transform:translateY(20px) scale(.9)}}
 textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:vertical}
-.lan-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lan-options .bt{font-size:8px}.signal{width:100%;min-height:84px;resize:vertical;font:8px/1.5 P,monospace;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:8px;padding:8px}
+.lan-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lan-options .bt{font-size:8px}.signal{width:100%;height:104px;min-height:104px;resize:none;flex:none;font:8px/1.5 P,monospace;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:8px;padding:8px}
 .qr-box,.lan-qr{display:flex;justify-content:center;align-items:center;margin:8px auto;padding:12px;background:#fff;border-radius:8px;width:min(320px,100%);aspect-ratio:1}.qr-box svg,.lan-qr svg{width:100%;height:auto;max-height:320px}.scan-video,.lan-camera video{width:100%;height:100%;object-fit:cover;border:3px solid var(--G);border-radius:8px;background:#000}.lan-note{font-size:10px;text-align:center;line-height:1.6}.lan-name{width:100%}
-.lan-code{font-size:8px;line-height:1.5;overflow-wrap:anywhere;background:var(--pn);border:1px solid var(--ln);border-radius:7px;padding:8px;max-height:76px;overflow:auto;user-select:text}.lan-camera{width:min(310px,100%);height:min(310px,100%);aspect-ratio:1;margin:8px auto;flex:none}.lan-camera video{display:block;width:100%;height:100%;aspect-ratio:1;min-height:0;max-height:none}.camera-controls{width:min(310px,100%);margin:0 auto 8px;text-align:center;font-size:8px}.camera-controls[hidden]{display:none}#app .camera-controls input[type=range]{width:75%;vertical-align:middle}.camera-controls .bt{height:30px;font-size:8px}.home-fab{position:absolute;right:14px;bottom:24px;z-index:90}.home-fab>.bt{width:54px;height:54px;border-radius:50%;font-size:17px}.home-options{position:absolute;right:0;bottom:62px;width:220px;max-height:580px;overflow:auto;padding:8px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);box-shadow:0 6px 20px #0009}.home-options .bt{width:100%;font-size:8px;white-space:normal}.game-shelf{display:flex;gap:10px;overflow-x:auto;padding:6px}.game-card{display:flex;gap:12px;align-items:center;min-width:250px;padding:12px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);text-decoration:none}.game-card img{width:76px;height:76px;image-rendering:pixelated;border-radius:8px}.game-card h3{margin:0 0 6px}.game-card p{font-size:9px;line-height:1.5;margin:0 0 8px}#app input:not([type=checkbox]),#app textarea{width:100%;font:9px P;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:7px;padding:9px}#app label{font-size:8px}
+.lan-code{font-size:8px;line-height:1.5;overflow-wrap:anywhere;background:var(--pn);border:1px solid var(--ln);border-radius:7px;padding:8px;max-height:76px;overflow:auto;user-select:text}.lan-camera{position:relative;width:min(310px,100%);height:min(310px,100%);aspect-ratio:1;margin:8px auto;flex:none}.lan-camera video{display:block;width:100%;height:100%;aspect-ratio:1;min-height:0;max-height:none;touch-action:none}.focus-reticle{position:absolute;width:52px;height:52px;border:2px solid var(--Y);border-radius:50%;translate:-50% -50%;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 0 0 1px #111,0 0 14px #0009}.focus-reticle.visible{opacity:1}.focus-reticle::after{content:"";position:absolute;inset:20px;border:2px solid var(--Y);border-radius:50%}.home-fab{position:absolute;right:14px;bottom:24px;z-index:90}.home-fab>.bt{width:54px;height:54px;border-radius:50%;font-size:17px}.home-options{position:absolute;right:0;bottom:62px;width:220px;max-height:580px;overflow:auto;padding:8px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);box-shadow:0 6px 20px #0009}.home-options .bt{width:100%;font-size:8px;white-space:normal}.game-shelf{display:flex;gap:10px;overflow-x:auto;padding:6px}.game-card{display:flex;gap:12px;align-items:center;min-width:250px;padding:12px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);text-decoration:none}.game-card img{width:76px;height:76px;image-rendering:pixelated;border-radius:8px}.game-card h3{margin:0 0 6px}.game-card p{font-size:9px;line-height:1.5;margin:0 0 8px}#app input:not([type=checkbox]),#app textarea{width:100%;font:9px P;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:7px;padding:9px}#app label{font-size:8px}
 .lan-status{font-size:8px;text-align:center;color:var(--tx);opacity:.8;padding:2px}.lan-status:empty{display:none}
 
 /* Center deck stack during deal */
@@ -122,7 +122,7 @@ dialog.sheet>*{margin:8px 0}
 <div id="toast" class="bx" role="status" hidden></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.3';
+const VERSION = '1.2.4';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const REPORT_EMAIL = 'binagatanalexander2005@gmail.com';
@@ -654,8 +654,8 @@ function home(){
   renderHome();
 }
 function renderHome(){
-  const menu=on.homeMenu?`<div class="home-options col" role="menu">${btn('Create room','create','R')}${btn('Join room','join','B')}${btn('Solo vs bots','solo','G')}${btn('How to play','how')}${btn('More games','moreGames','Y')}${btn(P.light?'Dark mode':'Light mode','theme')}${btn('SFX '+(P.sfx?'on':'off'),'sfx')}${btn('BGM '+(P.bgm?'on':'off'),'bgm')}${btn(`v${VERSION} Updates`,'updates')}${btn('Install app','install')}${btn('About the creator','about')}${btn('Report a problem or idea','report')}</div>`:'';
-  view(`<div class="mid col ct">${ct(row(c('R','U','transform:rotate(-12deg)'),c('Y','N'),c('G','N'),c('B','O','transform:rotate(12deg)')))}${h('UNNO')}</div><div class="home-fab">${menu}<button type="button" class="bt Y" data-a="homeMenu" aria-label="Open menu" aria-expanded="${!!on.homeMenu}">${on.homeMenu?'×':'☰'}</button></div>`,'home');
+  const menu=on.homeMenu?`<div class="home-options col" role="menu">${btn(P.light?'Dark mode':'Light mode','theme')}${btn('SFX '+(P.sfx?'on':'off'),'sfx')}${btn('BGM '+(P.bgm?'on':'off'),'bgm')}${btn(`v${VERSION} Updates`,'updates')}${btn('Install app','install')}${btn('About the creator','about')}</div>`:'';
+  view(`<div class="mid col ct">${ct(row(c('R','U','transform:rotate(-12deg)'),c('Y','N'),c('G','N'),c('B','O','transform:rotate(12deg)')))}${h('UNNO')}${btn('Create room','create','R')}${btn('Join room','join','B')}${btn('Solo vs bots','solo','G')}${btn('How to play','how')}${btn('More games','moreGames','Y')}</div><div class="foot-links">${btn('Report a problem or idea','report')}</div><div class="home-fab">${menu}<button type="button" class="bt Y" data-a="homeMenu" aria-label="Open menu" aria-expanded="${!!on.homeMenu}">${on.homeMenu?'×':'☰'}</button></div>`,'home');
 }
 function moreGames(){
   showSheet('More games',`<div class="game-shelf"><a class="game-card" href="https://huli-ka-balbon-game.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="huli-ka-balbon.svg" alt="Huli Ka Balbon app icon"><div><h3>Huli Ka Balbon</h3><p>Guess the Impostor — a Pinoy party game for your barkada.</p><span class="bt B">Play game</span></div></a></div>`);
@@ -667,29 +667,27 @@ function createRoomScreen(){
     +opt('Maximum players',`< ${P.max} >`,'lanmax')+opt('Stacking (equal or higher)',yn(P.stack),'lanstack')
     +opt('Turn timer',P.timer?P.timer+'s':'OFF','lantimer')+opt('On timeout',P.out,'lanout')
     +opt('Fill empty seats with bots',yn(LANCFG.fillBots),'lanbots')
-    +btn('Create room','roomCreate','G')+btn('Back','home'),'lanCreate');
+    +btn('Create room','roomCreate','G'),'lanCreate');
 }
 function joinRoomScreen(){
   const recovering=!!localStorage.unnoClientSession;
-  view(h(recovering?'Reconnect to game':'Join LAN room')+row(tap(av('Ikaw',5),'prof'),`<input id="joinName" maxlength="10" value="${esc(P.name||'')}" aria-label="Your name">`)+ct(recovering?'Your seat and progress are saved on the host. Ask the host for a fresh invite.':'Scan the host’s QR code or paste the invite code below.')+ct('For Bluetooth, the host shares the full invite from the phone menu. Copy the received text, then paste it here.')
-    +`<textarea id="signalCode" rows="4" placeholder="Paste host invite code"></textarea>`
-    +btn('Scan host QR','scanOffer','B')+btn('Join with code','useSignal','G')+btn('Join via Bluetooth','pasteBluetooth','Y')+(recovering?btn('Forget saved room','forgetReconnect'):'')+btn('Back','home'),'lanJoin');
+  view(h(recovering?'Reconnect to game':'Join LAN room')+row(tap(av('Ikaw',5),'prof'),`<input id="joinName" maxlength="10" value="${esc(P.name||'')}" aria-label="Your name">`)+(recovering?'':ct('Scan the host’s QR code or paste the invite code below.'))+ct('For Bluetooth, copy the host’s invite from the phone’s share menu, then paste it here.')
+    +`<textarea class="signal" id="signalCode" rows="4" placeholder="Paste host invite code"></textarea>`
+    +btn('Scan host QR','scanOffer','B')+btn('Join with code','useSignal','G'),'lanJoin');
 }
 function scanScreen(kind){
   if(kind==='offer'){P.name=cleanLanName($('#joinName')?.value||P.name);keep()}
   scanKind=kind;
-  const backAction=kind==='answer'?'hostReturn':'join';
-  view(h(kind==='offer'?'Scan host QR':'Scan player reply')+`<div class="lan-camera"><video id="lanVideo" playsinline muted></video></div>`
-    +'<div class="camera-controls" id="focusControl" hidden></div>'
-    +ct('Point the camera at the QR code. You can paste a code if camera access is unavailable.')
-    +`<textarea id="signalCode" rows="3" placeholder="Paste QR code text"></textarea>`
-    +btn('Use pasted code','useSignal','G')+btn('Paste Bluetooth code','pasteBluetooth','Y')+btn('Stop camera','stopScan')+btn('Back',backAction),'lanScan');
+  view(h(kind==='offer'?'Scan host QR':'Scan player reply')+`<div class="lan-camera"><video id="lanVideo" playsinline muted></video><div class="focus-reticle" id="focusReticle" aria-hidden="true" hidden></div></div>`
+    +ct('Tap the camera preview to focus. You can paste a code if camera access is unavailable.')
+    +`<textarea class="signal" id="signalCode" rows="4" placeholder="Paste QR code text"></textarea>`
+    +btn('Use pasted code','useSignal','G'),'lanScan');
   const video=$('#lanVideo');
   if(!video||!window.UNNO_LAN)return toast('LAN QR tools are unavailable. Reload the app and try again.');
   UNNO_LAN.startScanner(video,code=>{
     if(NET.stopScanner){NET.stopScanner();NET.stopScanner=null}
     processSignal(kind,code);
-  },error=>toast(`Camera scan failed: ${error.message||error}`),$('#focusControl')).then(stopFn=>{
+  },error=>toast(`Camera scan failed: ${error.message||error}`),$('#focusReticle')).then(stopFn=>{
     if(at==='lanScan'&&scanKind===kind)NET.stopScanner=stopFn;
     else stopFn();
   }).catch(error=>toast(`Camera unavailable: ${error.message||error}. Paste the code instead.`));
@@ -755,7 +753,7 @@ async function createInvite(){
     NET.inviteCode=code;
     view(h('Invite a player')+ct('Share this invite by QR, copy, or your phone’s Bluetooth/Nearby Share option.')
       +`<div class="lan-qr" id="inviteQr"></div><div class="lan-code">${esc(code)}</div>`
-      +btn('Scan reply','scanAnswer','G')+row(btn('Copy invite code','copyInvite','B'),btn('Share invite','shareInvite','Y'))+btn('Back','hostReturn'),'lanInvite');
+      +btn('Scan reply','scanAnswer','G')+row(btn('Copy invite code','copyInvite','B'),btn('Share invite','shareInvite','Y')),'lanInvite');
     await renderQr('inviteQr',code);
   }catch(error){
     const entry=NET.pending.get(peerId);
@@ -1035,18 +1033,6 @@ async function shareSignal(code,title){
     await copyText(code);
   }
 }
-async function pasteBluetoothCode(){
-  if(!navigator.clipboard?.readText)return toast('Copy the received Bluetooth invite, then paste it into the code box.');
-  try{
-    const text=(await navigator.clipboard.readText()).trim();
-    if(!text)return toast('Copy the received invite text first, then try again.');
-    const field=$('#signalCode');
-    if(!field)return toast('Open the invite-code field before pasting.');
-    field.value=text;useSignal();
-  }catch(error){
-    toast(error.name==='NotAllowedError'?'Clipboard access was denied. Copy the received invite and paste it into the code box.':'Could not read the received invite from the clipboard.');
-  }
-}
 function profile(){
   const onboarding=!P.name;
   view(h(onboarding?'Welcome to UNNO':'Your profile')+(onboarding?ct('Choose a name to continue. A picture is optional.'): '')+ct(av('Ikaw',14))+bx(row('Name',`<input id="nm" maxlength="10" value="${esc(P.name||'')}" autocomplete="nickname" required>`))
@@ -1054,11 +1040,11 @@ function profile(){
     +btn('Outfit: '+OUTFITS[P.outfit|0],'outfit')
     +(P.aiAvatar?btn('Clear photo (use initials)','clearav'):'')
     +'Pick avatar color'+bx(`<div class="row" style="flex-wrap:wrap;justify-content:center">${AVATAR_COLORS.map(cl=>`<button type="button" class="sw-pick ${P.avColor===cl?'on':''}" style="background:${cl}" data-a="avc:${cl}" aria-label="Color"></button>`).join('')}</div>`)
-    +btn(onboarding?'Continue':'Save profile','save','G')+(onboarding?'':btn('Back','profileBack')),'profile');
+    +btn(onboarding?'Continue':'Save profile','save','G'),'profile');
 }
 const opt=(l,v,a)=>tap(set(l,v),a),yn=v=>v?'ON':'OFF';
 function setup(){
-  view(h('Solo vs bots')+row(tap(av('Ikaw'),'prof'),set('Name',esc(P.name||'Ikaw')))+opt('Players (2–8)','< '+P.max+' >','max')+opt('Stacking (equal or higher)',yn(P.stack),'stack')+opt('Turn timer',P.timer?P.timer+'s':'OFF','timer')+opt('On timeout',P.out,'out')+opt('Inuman mode',yn(P.inu),'inu')+opt('Loser deals next round',yn(P.loser),'loser')+btn('Start','lobby','G')+btn('Back','home'),'setup');
+  view(h('Solo vs bots')+row(tap(av('Ikaw'),'prof'),set('Name',esc(P.name||'Ikaw')))+opt('Players (2–8)','< '+P.max+' >','max')+opt('Stacking (equal or higher)',yn(P.stack),'stack')+opt('Turn timer',P.timer?P.timer+'s':'OFF','timer')+opt('On timeout',P.out,'out')+opt('Inuman mode',yn(P.inu),'inu')+opt('Loser deals next round',yn(P.loser),'loser')+btn('Start','lobby','G'),'setup');
 }
 
 // ==================== GAME ENGINE ====================
@@ -1414,7 +1400,7 @@ function startRematch(useLoser){
   else toGather();
 }
 const toGather=()=>loose('Gather the deck',18,shuffle);
-function settings(){if(at==='game'&&NET.role!=='client'){G.paused=1;keep();netPublishState()}stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
+function settings(){if(at==='game'&&NET.role!=='client'){G.paused=1;keep();netPublishState()}stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk'),'settings')}
 
 function resumeGame(){
   if(!G?.play||G.gameOver)return toast('There is no active game to resume.');
@@ -1566,7 +1552,7 @@ function act(a){
   ({
     create:createRoomScreen,
     join:()=>{if(NET.role==='client')leaveLan();joinRoomScreen()},
-    how:()=>view(h('How to play')+['Match the top card by color, number or symbol.','Illegal cards bounce back.','Draw anytime. No passing: keep drawing until you can throw.','Down to 1 card? Tap UNNO!','One UNNO! button saves you or catches others. Forgot, or false call? +1 card.','+2 stacks with +2 or +4. +4 stacks only with +4.','First to 0 wins. Last one holding cards loses.','LAN: connect nearby phones to the same hotspot or Wi-Fi. The host shows an invite QR, then scans each player’s reply QR.'].map(bx).join('')+btn('Back','home'),'how'),
+    how:()=>view(h('How to play')+['Match the top card by color, number or symbol.','Illegal cards bounce back.','Draw anytime. No passing: keep drawing until you can throw.','Down to 1 card? Tap UNNO!','One UNNO! button saves you or catches others. Forgot, or false call? +1 card.','+2 stacks with +2 or +4. +4 stacks only with +4.','First to 0 wins. Last one holding cards loses.','LAN: connect nearby phones to the same hotspot or Wi-Fi. The host shows an invite QR, then scans each player’s reply QR.'].map(bx).join(''),'how'),
     home,
     solo:()=>{let o;try{o=JSON.parse(localStorage.unnoG)}catch(e){}if(o&&(o.play||o.room)){view(`<div class="mid col ct">${h('Saved game')}${bn('Reconnecting… game saved')}${btn('Resume room','res')}${btn('New game','new')}</div>`,'saved');on.saved=o}else act('new')},
     new:()=>P.name?setup():profile(),
@@ -1578,10 +1564,8 @@ function act(a){
     prof:()=>{NET.profileReturn=at;profile()},
     photo:()=>$('#photoIn').click(),
     cameraPhoto:()=>$('#cameraIn').click(),
-    pasteBluetooth:pasteBluetoothCode,
     shareInvite:()=>shareSignal(NET.inviteCode,'UNNO room invite'),
     shareAnswer:()=>shareSignal(NET.answerCode,'UNNO player reply'),
-    forgetReconnect:()=>{localStorage.removeItem('unnoClientSession');NET.role='solo';NET.room='';NET.playerId='';NET.disconnected=false;home()},
     outfit:async()=>{P.outfit=((P.outfit|0)+1)%4;if(rawSelfie){$('#aiLoadTxt').textContent='Updating outfit...';$('#aiLoad').hidden=false;try{P.aiAvatar=await makeBobblehead(rawSelfie,P.outfit);syncLocalLanAvatar()}catch(e){toast('Could not update bobblehead outfit.')}finally{$('#aiLoad').hidden=true}}keep();profile()},
     clearav:()=>{P.aiAvatar=null;P.figure=null;rawSelfie=null;syncLocalLanAvatar();keep();profile()},
     avc:()=>{P.name=$('#nm')?.value||P.name;P.avColor=v;keep();profile()},
@@ -1605,7 +1589,6 @@ function act(a){
     scanOffer:()=>scanScreen('offer'),
     scanAnswer:()=>scanScreen('answer'),
     useSignal,
-    stopScan:()=>{stopLanScanner(false);toast('Camera stopped. Paste the code to continue.')},
     invite:createInvite,
     copyInvite:()=>copyText(NET.inviteCode||''),
     copyAnswer:()=>copyText(NET.answerCode||''),
@@ -1645,7 +1628,7 @@ function act(a){
     col:()=>play(0,G.wild,v),
     go:()=>{G.continue=null;begin()},
     again:()=>NET.role==='client'?clientAction('rematch',{useLoser:!!(+v&&(G.rules?.loser??P.loser))}):startRematch(!!(+v&&P.loser)),
-    settings,backg:returnFromSettings,pause:()=>NET.role==='client'?toast('Only the host can pause the game.'):pauseGame(),resume:resumeGame,manageOffline:showKickPlayersDialog,appBack:()=>appBack(false),
+    settings,pause:()=>NET.role==='client'?toast('Only the host can pause the game.'):pauseGame(),resume:resumeGame,manageOffline:showKickPlayersDialog,appBack:()=>appBack(false),
     theme:()=>{flip('light');at=='settings'?settings():home()},
     sfx:()=>{flip('sfx');if(!P.sfx)stopBgm();at=='settings'?settings():home()},
     vib:()=>{flip('vib');settings()},
@@ -1655,7 +1638,7 @@ function act(a){
     install:installApp,
     about:()=>showSheet('About the creator',`<p>Created by Alekzz (Alexander Jr. Binagatan)</p><p>Hey! I’m a BSIT student from Cebu Institute of Technology - University (CIT-U) who loves building fun, offline-friendly web and mobile apps, designing UI/UX, and editing videos. I made Huli Ka Balbon so barkadas and families can play anytime, anywhere—even with zero signal. Thanks for playing!</p><div class="col" style="margin-top:10px"><a class="bt B" style="text-decoration:none;color:#111" href="${CREATOR_PORTFOLIO}" target="_blank" rel="noopener noreferrer">Visit Portfolio</a><a class="bt" style="text-decoration:none;color:var(--tx)" href="${CREATOR_FB}" target="_blank" rel="noopener noreferrer">Facebook Profile</a></div>`),
     report:()=>{
-      const d=showSheet('Report a problem or idea',`<textarea class="bx" id="repTxt" rows="5" placeholder="What went wrong, or what should we add?"></textarea><p>Opens a draft email with app and device details for you to review.</p><button class="bt G" type="button" id="repSend" style="margin-top:8px">Open Gmail</button>`);
+      const d=showSheet('Report a problem or idea',`<textarea class="bx" id="repTxt" rows="5" placeholder="What went wrong, or what should we add?"></textarea><button class="bt G" type="button" id="repSend" style="margin-top:8px">Submit</button>`);
       d.querySelector('#repSend').onclick=()=>{
         const v=d.querySelector('#repTxt').value.trim();if(!v){d.querySelector('#repTxt').focus();return toast('Please describe the problem or idea first.')}
         const details=`UNNO version: ${VERSION}\nDevice: ${navigator.userAgent}\nPlatform: ${navigator.platform||'unknown'}\nLanguage: ${navigator.language||'unknown'}\nScreen: ${screen.width}×${screen.height} at ${devicePixelRatio}x\nApp viewport: ${innerWidth}×${innerHeight}\nOnline: ${navigator.onLine?'yes':'no'}`;

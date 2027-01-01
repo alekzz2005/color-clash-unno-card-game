@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.2.4",
+    "date": "Jan 2, 2027",
+    "changes": [
+      "Kept core play and report actions on the home screen and limited the floating menu to app controls",
+      "Simplified joining by removing the client Bluetooth clipboard shortcut and saved-room controls",
+      "Replaced the manual camera focus slider with tap-to-focus and fixed invite text area sizing",
+      "Removed duplicate in-screen Back buttons and changed problem reporting to Submit"
+    ]
+  },
+  {
     "version": "1.2.3",
     "date": "Jan 1, 2027",
     "changes": [

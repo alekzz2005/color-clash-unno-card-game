@@ -153,7 +153,7 @@
     }
   }
 
-  async function startScanner(video, onCode, onError, focusControl) {
+  async function startScanner(video, onCode, onError, focusPoint) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS. You can paste a room QR code instead.');
     await loadScript(QR_SCANNER);
     if (typeof window.jsQR !== 'function') throw new Error('The QR scanner did not initialize.');
@@ -162,7 +162,13 @@
       audio: false
     });
     const track = stream.getVideoTracks()[0];
-    let focusTimer;
+    let focusHideTimer;
+    let capabilities = {};
+    try { capabilities = track.getCapabilities?.() || {}; }
+    catch (error) { console.warn('Camera focus capabilities are unavailable.', error); }
+    const modes = Array.isArray(capabilities.focusMode) ? capabilities.focusMode : [];
+    const supportsPointsOfInterest = Object.prototype.hasOwnProperty.call(capabilities, 'pointsOfInterest');
+    const tapFocusMode = modes.includes('single-shot') ? 'single-shot' : modes.includes('continuous') ? 'continuous' : null;
     try {
       video.srcObject = stream;
       await video.play();
@@ -171,44 +177,44 @@
       video.srcObject = null;
       throw error;
     }
-    if (focusControl) {
-      focusControl.hidden = false;
-      let capabilities = {};
-      try { capabilities = track.getCapabilities?.() || {}; }
-      catch (error) { console.warn('Camera focus capabilities are unavailable.', error); }
-      const modes = Array.isArray(capabilities.focusMode) ? capabilities.focusMode : [];
-      const range = capabilities.focusDistance;
-      if (modes.includes('manual') && range && Number.isFinite(range.min) && Number.isFinite(range.max)) {
-        const current = track.getSettings?.().focusDistance;
-        const initial = Number.isFinite(current) ? current : (range.min + range.max) / 2;
-        focusControl.innerHTML = `<label for="focusRange">Manual focus</label> <input id="focusRange" type="range" min="${range.min}" max="${range.max}" step="${range.step||0.1}" value="${initial}"><span id="focusValue">${initial.toFixed(1)}</span><button class="bt" id="autoFocus" type="button">Autofocus</button>`;
-        const slider = focusControl.querySelector('#focusRange');
-        const value = focusControl.querySelector('#focusValue');
-        const setFocus = async options => {
-          try { await track.applyConstraints({ advanced: [options] }); }
-          catch (error) {
-            console.warn('The camera could not apply the requested focus mode.', error);
-            value.textContent = 'focus unavailable';
-          }
-        };
-        slider.oninput = () => {
-          value.textContent = Number(slider.value).toFixed(1);
-          clearTimeout(focusTimer);
-          focusTimer = setTimeout(() => setFocus({ focusMode: 'manual', focusDistance: Number(slider.value) }), 120);
-        };
-        focusControl.querySelector('#autoFocus').onclick = () => {
-          clearTimeout(focusTimer);
-          setFocus({ focusMode: 'continuous' });
-          value.textContent = 'auto';
-        };
-      } else {
-        focusControl.textContent = 'Autofocus is active. Manual focus is not supported by this camera.';
+    if (modes.includes('continuous')) {
+      try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); }
+      catch (error) { console.warn('Continuous camera focus is unavailable.', error); }
+    }
+    const focusAtPoint = async event => {
+      if (event.button !== undefined && event.button !== 0) return;
+      event.preventDefault();
+      const rect = video.getBoundingClientRect();
+      if (!rect.width || !rect.height || !video.videoWidth || !video.videoHeight) return;
+      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      if (focusPoint) {
+        focusPoint.style.left = `${x * 100}%`;
+        focusPoint.style.top = `${y * 100}%`;
+        focusPoint.hidden = false;
+        focusPoint.classList.add('visible');
+        clearTimeout(focusHideTimer);
+        focusHideTimer = setTimeout(() => {
+          focusPoint.classList.remove('visible');
+          focusPoint.hidden = true;
+        }, 1100);
       }
-      if (modes.includes('continuous')) {
-        try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); }
-        catch (error) { console.warn('Continuous camera focus is unavailable.', error); }
+      const focusConstraints = [];
+      if (supportsPointsOfInterest) {
+        const viewportRatio = rect.width / rect.height;
+        const sourceRatio = video.videoWidth / video.videoHeight;
+        const point = sourceRatio > viewportRatio
+          ? { x: (video.videoWidth - video.videoHeight * viewportRatio) / 2 + x * video.videoHeight * viewportRatio, y: y * video.videoHeight }
+          : { x: x * video.videoWidth, y: (video.videoHeight - video.videoWidth / viewportRatio) / 2 + y * video.videoWidth / viewportRatio };
+        focusConstraints.push({ pointsOfInterest: [{ x: Math.round(point.x), y: Math.round(point.y) }] });
+      }
+      if (tapFocusMode) focusConstraints.push({ focusMode: tapFocusMode });
+      if (focusConstraints.length) {
+        try { await track.applyConstraints({ advanced: focusConstraints }); }
+        catch (error) { console.warn('The camera could not focus at the selected point.', error); }
       }
     }
+    video.addEventListener('pointerdown', focusAtPoint, { passive: false });
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d', { willReadFrequently: true });
     let active = true;
@@ -218,10 +224,14 @@
     const stop = () => {
       active = false;
       cancelAnimationFrame(frame);
-      clearTimeout(focusTimer);
+      clearTimeout(focusHideTimer);
+      video.removeEventListener('pointerdown', focusAtPoint);
       stream.getTracks().forEach(track => track.stop());
       video.srcObject = null;
-      if (focusControl) focusControl.hidden = true;
+      if (focusPoint) {
+        focusPoint.classList.remove('visible');
+        focusPoint.hidden = true;
+      }
     };
     const scan = timestamp => {
       if (!active) return;
