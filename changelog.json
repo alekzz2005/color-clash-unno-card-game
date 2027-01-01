@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.2.2",
+    "date": "Jan 1, 2027",
+    "changes": [
+      "Fixed the host pause control and preserved paused LAN games across disconnects and app restarts",
+      "Added host reconnect and remove-player controls for disconnected players",
+      "Added Bluetooth-compatible invite sharing through the phone share menu and code paste flow",
+      "Added mandatory name onboarding with optional camera or photo-library avatar setup",
+      "Added an in-app back control and guarded system back navigation during active sessions"
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "Jan 1, 2027",
     "changes": [

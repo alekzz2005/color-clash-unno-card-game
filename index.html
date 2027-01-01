@@ -9,6 +9,7 @@ html,body{height:100%;overflow:hidden;display:flex;flex-direction:column;height:
 h1,h2,h3,.bt,.bn,.c,.bubble,.uno-tag,.stack-badge,.deck-left{font-family:P,monospace;line-height:1.5}
 h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align:center}
 .ph{width:360px;height:760px;background:var(--bg);border:0;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:absolute;left:50%;top:0;flex:none;transform-origin:top center;touch-action:manipulation}
+.app-back{position:absolute;top:8px;left:8px;z-index:90;width:36px;height:36px;border:2px solid var(--ln);border-radius:50%;background:var(--pn);color:var(--tx);font:20px P;line-height:1;box-shadow:0 3px 0 #0006;cursor:pointer}
 .bx{background:var(--pn);border:2px solid var(--ln);border-radius:10px;padding:8px;box-shadow:0 3px 0 #0004}
 .bt{height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 6px;font-size:10px;line-height:1;flex-shrink:0;cursor:pointer;text-align:center;border:2px solid var(--ln);border-radius:10px;background:var(--pn);box-shadow:inset -3px -3px #0004,inset 3px 3px #fff4,0 4px #0007;transition:transform .15s,filter .15s}
 .bt:hover{filter:brightness(1.12)}.bt:active{transform:scale(.94)}
@@ -56,7 +57,7 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .hit .c.top-card{position:relative;z-index:15;box-shadow:0 0 0 3px var(--B),0 0 18px 6px var(--B)}
 .hit .c.under-card{position:absolute;left:0;top:0;pointer-events:none;filter:brightness(.88)}
 .stack-badge{position:absolute;right:-10px;top:-10px;z-index:25;background:var(--R);color:#fff;border:2px solid #fff;border-radius:8px;padding:2px 6px;font-size:10px;box-shadow:0 2px 6px #000a;pointer-events:none}
-.pause-btn{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border:2px solid currentColor;border-radius:6px;font-size:9px;cursor:pointer;margin-left:8px}
+.pause-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border:2px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:9px P;cursor:pointer;margin-left:8px}
 .draw-pop{position:absolute;top:auto;bottom:-30px;left:50%;translate:-50%;z-index:70;background:var(--Y);color:#111;border:2px solid #111;border-radius:8px;padding:3px 7px;font-family:P;font-size:9px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #0006;animation:drawPop 1.4s ease-out forwards}
 @keyframes drawPop{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:1;transform:translateY(4px) scale(1.1)}80%{opacity:1;transform:translateY(12px) scale(1)}100%{opacity:0;transform:translateY(20px) scale(.9)}}
 textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:vertical}
@@ -115,12 +116,13 @@ dialog.sheet>*{margin:8px 0}
 </style></head>
 <body>
 <input type="checkbox" id="lm" hidden>
-<input type="file" id="photoIn" accept="image/*" capture="user" hidden>
+<input type="file" id="photoIn" accept="image/*" hidden>
+<input type="file" id="cameraIn" accept="image/*" capture="user" hidden>
 <div class="ph" id="app"></div>
 <div id="toast" class="bx" role="status" hidden></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const AVATAR_COLORS = ['#fde68a','#fed7aa','#fecdd3','#f5d0fe','#ddd6fe','#bfdbfe','#a7f3d0','#bbf7d0'];
@@ -168,11 +170,11 @@ let K=1,G,on={},T,TI,HB,sel,ac,lock,at='',bubbles={},bubbleTokens={};
 const NET={
   role:'solo',room:'',playerId:'',connections:new Map(),pending:new Map(),avatars:new Map(),seenBubbles:new Set(),profileAvatar:null,profileSending:false,
   peer:null,send:null,stopScanner:null,handHidden:true,inviteId:'',disconnected:false,
-  fx:null,seenFxId:'',wildCardId:null,pingIv:null,lastPong:0,rttMs:null,connectionState:'new'
+  fx:null,seenFxId:'',wildCardId:null,pingIv:null,lastPong:0,rttMs:null,connectionState:'new',disconnectDialogOpen:false
 };
 const LANCFG={mode:'hotspot',ssid:'',password:'',wifiQr:false,fillBots:false};
 
-const keep=()=>{try{localStorage.unnoP=JSON.stringify(P);if(G)localStorage.unnoG=JSON.stringify(G)}catch(e){}};
+const keep=()=>{try{localStorage.unnoP=JSON.stringify(P);if(G)localStorage.unnoG=JSON.stringify(G)}catch(e){console.warn('Could not save UNNO progress locally.',e)}};
 const newId=()=>crypto.randomUUID?.()||`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,12)}`;
 const cleanLanName=s=>String(s||'').replace(/[<>&"]/g,'').trim().slice(0,10)||'Player';
 const netSend=(channel,message)=>{
@@ -248,6 +250,7 @@ function startClientProfileSend(){
 }
 function netPublishState(){
   if(NET.role!=='host'||!G)return;
+  keep();
   const order=[0,...(G.seat||[])].filter((i,j,a)=>i>=0&&i<G.p.length&&a.indexOf(i)===j);
   const players=order.map(i=>{
     const p=G.p[i];
@@ -396,7 +399,7 @@ function fit(){
 function view(html,name=''){
   const fresh=name!=at||!name;at=name;
   A.classList.remove('wild');
-  A.innerHTML=html;
+  A.innerHTML=(name&&name!=='home'&&name!=='game'?'<button type="button" class="app-back" data-a="appBack" aria-label="Back" title="Back">&larr;</button>':'')+html;
   theme();fit();
   if(fresh)A.animate([{opacity:0},{opacity:1}],180);
   netPublishState();
@@ -612,7 +615,7 @@ function fileToDataUrl(file,maxSize=720){
     };img.src=r.result};r.readAsDataURL(file);
   });
 }
-$('#photoIn').onchange=async e=>{
+async function handleProfilePhoto(e){
   const file=e.target.files?.[0];e.target.value='';if(!file)return;
   $('#aiLoadTxt').textContent=`Making ${P.name||'your'} bobblehead...`;
   $('#aiLoad').hidden=false;
@@ -624,7 +627,9 @@ $('#photoIn').onchange=async e=>{
   }catch(err){
     toast(err.message==='NOFACE'?'No face found. Face the camera in good light.':'Could not make bobblehead. Check internet.');
   }finally{$('#aiLoad').hidden=true}
-};
+}
+$('#photoIn').onchange=handleProfilePhoto;
+$('#cameraIn').onchange=handleProfilePhoto;
 function syncLocalLanAvatar(){
   if(NET.role==='client')startClientProfileSend();
   else if(NET.role==='host'&&G?.p?.[0]){
@@ -640,6 +645,7 @@ const seats=['Ikaw','Ben','Carla','Dodong'];
 const pl=(n,x,y,num,note='')=>`<div class="p" style="left:${x}px;top:${y}px">${av(n,4)}<b>${n}</b>${num?`<div class="row" style="gap:0">${back('','sm').repeat(Math.min(num,4))}<b style="margin-left:9px">${num}</b></div>`:''}<span>${note}</span></div>`;
 
 function home(){
+  if(!P.name)return profile();
   leaveLan();stop();stopBgm();bubbles={};bubbleTokens={};on.arrange=false;
   view(`<div class="mid col">${ct(row(c('R','U','transform:rotate(-12deg)'),c('Y','N'),c('G','N'),c('B','O','transform:rotate(12deg)')))}${h('UNNO')}${btn('Create room','create','R')}${btn('Join room','join','B')}${btn('Solo vs bots','solo','G')}${btn('Pass & play','pass')}${btn('How to play','how')}${btn('Leaderboard','board')}</div>`
     +row(btn(P.light?'Dark':'Light','theme'),btn('SFX '+(P.sfx?'on':'off'),'sfx'),btn('BGM '+(P.bgm?'on':'off'),'bgm'))
@@ -661,9 +667,10 @@ function createRoomScreen(){
     +btn('Create room','roomCreate','G')+btn('Back','home'),'lanCreate');
 }
 function joinRoomScreen(){
-  view(h('Join LAN room')+row(tap(av('Ikaw',5),'prof'),`<input id="joinName" maxlength="10" value="${esc(P.name||'Ikaw')}" aria-label="Your name">`)+ct('Scan the host’s QR code or paste the invite code below.')
+  const recovering=!!localStorage.unnoClientSession;
+  view(h(recovering?'Reconnect to game':'Join LAN room')+row(tap(av('Ikaw',5),'prof'),`<input id="joinName" maxlength="10" value="${esc(P.name||'')}" aria-label="Your name">`)+ct(recovering?'Your seat and progress are saved on the host. Ask the host for a fresh invite.':'Scan the host’s QR code or paste the invite code below.')+ct('For Bluetooth, the host shares the full invite from the phone menu. Copy the received text, then paste it here.')
     +`<textarea id="signalCode" rows="4" placeholder="Paste host invite code"></textarea>`
-    +btn('Scan host QR','scanOffer','B')+btn('Join with code','useSignal','G')+btn('Back','home'),'lanJoin');
+    +btn('Scan host QR','scanOffer','B')+btn('Join with code','useSignal','G')+btn('Join via Bluetooth','pasteBluetooth','Y')+(recovering?btn('Forget saved room','forgetReconnect'):'')+btn('Back','home'),'lanJoin');
 }
 function scanScreen(kind){
   if(kind==='offer'){P.name=cleanLanName($('#joinName')?.value||P.name);keep()}
@@ -672,7 +679,7 @@ function scanScreen(kind){
   view(h(kind==='offer'?'Scan host QR':'Scan player reply')+`<div class="lan-camera"><video id="lanVideo" playsinline muted></video></div>`
     +ct('Point the camera at the QR code. You can paste a code if camera access is unavailable.')
     +`<textarea id="signalCode" rows="3" placeholder="Paste QR code text"></textarea>`
-    +btn('Use pasted code','useSignal','G')+btn('Stop camera','stopScan')+btn('Back',backAction),'lanScan');
+    +btn('Use pasted code','useSignal','G')+btn('Paste Bluetooth code','pasteBluetooth','Y')+btn('Stop camera','stopScan')+btn('Back',backAction),'lanScan');
   const video=$('#lanVideo');
   if(!video||!window.UNNO_LAN)return toast('LAN QR tools are unavailable. Reload the app and try again.');
   UNNO_LAN.startScanner(video,code=>{
@@ -729,8 +736,8 @@ async function createLanRoom(){
   lobby();
 }
 async function createInvite(){
-  if(G.play||G.gameOver)return toast('Players can only be invited from the lobby.');
   const canReconnect=G.p.some(p=>p.netId&&p.connected===false);
+  if(G.gameOver||G.play&&!(G.paused&&canReconnect))return toast('Players can only be invited from the lobby or to reconnect to a paused game.');
   if(G.p.length+NET.pending.size>=P.max&&!canReconnect)return toast('No new seats are available.');
   if(!window.UNNO_LAN)return toast('LAN tools are unavailable.');
   const peerId=newId();
@@ -748,10 +755,10 @@ async function createInvite(){
     NET.inviteId=peerId;
     const code=await UNNO_LAN.encodeSignal({v:1,r:'offer',room:NET.room,peer:peerId,s:peer.offerSdp});
     NET.inviteCode=code;
-    view(h('Invite a player')+ct('Ask them to scan this with Join room, then scan their reply QR here.')
+    view(h('Invite a player')+ct('Share this invite by QR, copy, or your phone’s Bluetooth/Nearby Share option.')
       +`<div class="lan-qr" id="inviteQr"></div><div class="lan-code">${esc(code)}</div>`
       +(LANCFG.mode==='wifi'&&LANCFG.wifiQr?`<div class="lan-wifi"><b>Wi-Fi network</b><div id="wifiQr"></div></div>`:'')
-      +btn('Scan reply','scanAnswer','G')+btn('Copy invite code','copyInvite','B')+btn('Back','hostReturn'),'lanInvite');
+      +btn('Scan reply','scanAnswer','G')+row(btn('Copy invite code','copyInvite','B'),btn('Share invite','shareInvite','Y'))+btn('Back','hostReturn'),'lanInvite');
     await renderQr('inviteQr',code);
     if(LANCFG.mode==='wifi'&&LANCFG.wifiQr){
       const wifiValue=value=>String(value).replace(/[\\;,:"]/g,'\\$&');
@@ -783,6 +790,8 @@ async function joinLanOffer(offer){
     const savedId=localStorage.unnoLanPlayer;
     NET.playerId=savedId&&/^[a-z0-9-]{8,80}$/i.test(savedId)&&savedId!=='host'?savedId:newId();
     localStorage.unnoLanPlayer=NET.playerId;
+    try{localStorage.unnoClientSession=JSON.stringify({room:offer.room,playerId:NET.playerId,name:P.name})}
+    catch(error){console.warn('Could not save the reconnect hint locally.',error)}
     NET.handHidden=true;
     view(h('Connecting…')+ct('Preparing your secure local connection.'),'lanConnecting');
     const peer=await UNNO_LAN.createClientPeer(offer.s,{
@@ -800,7 +809,7 @@ async function joinLanOffer(offer){
     NET.answerCode=answer;
     view(h('Show this reply to the host')+ct('The host must scan this QR to finish joining the room.')
       +`<div class="lan-qr" id="answerQr"></div><div class="lan-code">${esc(answer)}</div>`
-      +btn('Copy reply code','copyAnswer','B')+btn('Back to join screen','join'),'lanAnswer');
+      +row(btn('Copy reply code','copyAnswer','B'),btn('Share reply','shareAnswer','Y'))+btn('Back to join screen','join'),'lanAnswer');
     await renderQr('answerQr',answer);
   }catch(error){
     NET.peer?.close();NET.peer=null;NET.role='solo';
@@ -862,8 +871,38 @@ function hostConnected(peerId){
   NET.connections.set(profile.id,{channel,peer:entry.peer,peerId,rttMs:null});
   NET.pending.delete(peerId);entry.peer.profile=profile;
   netSend(channel,{type:'notice',text:'Connected to host.'});
-  sendRoomAvatars(NET.connections.get(profile.id));startConnectionMonitor();
+  keep();sendRoomAvatars(NET.connections.get(profile.id));startConnectionMonitor();
   hostReturn();
+}
+function hasDisconnectedPlayers(){
+  return G?.p?.some((p,i)=>i>0&&p.netId&&p.netId!=='host'&&!p.isBot&&p.connected===false)||false;
+}
+function showHostDisconnectDialog(playerId,name){
+  if(NET.disconnectDialogOpen)return;
+  NET.disconnectDialogOpen=true;
+  const d=document.createElement('dialog');d.className='sheet';
+  d.innerHTML=`<h3>${esc(name)} disconnected</h3><div class="col"><p>The game is paused and saved on this phone.</p><div class="bt B" id="discReconnect">Create reconnect invite</div><div class="bt R" id="discKick">Remove player</div><div class="bt" id="discKeep">Keep paused</div></div>`;
+  d.querySelector('#discReconnect').onclick=()=>{d.close();createInvite()};
+  d.querySelector('#discKick').onclick=()=>{d.close();kickDisconnectedPlayer(playerId)};
+  d.querySelector('#discKeep').onclick=()=>d.close();
+  d.oncancel=e=>{e.preventDefault();d.close()};
+  d.onclose=()=>{NET.disconnectDialogOpen=false;d.remove()};
+  document.body.append(d);d.showModal();
+}
+function kickDisconnectedPlayer(playerId){
+  const index=G.p.findIndex((p,i)=>i>0&&p.netId===playerId&&p.connected===false);
+  if(index<0)return toast('That player is no longer disconnected.');
+  const shift=value=>value==null?null:value===index?null:value>index?value-1:value;
+  G.p.splice(index,1);
+  G.seat=G.p.slice(1).map((_,i)=>i+1);
+  G.won=G.won.filter(i=>i!==index).map(i=>i>index?i-1:i);
+  G.turn=G.turn===index?0:shift(G.turn);
+  G.lp=shift(G.lp);G.pend=shift(G.pend);G.loser=shift(G.loser);G.dealer=shift(G.dealer);
+  G.continue=shift(G.continue);
+  G.readyIds=(G.readyIds||[]).filter(id=>id!==playerId);
+  NET.connections.delete(playerId);G.paused=!!G.play;
+  keep();if(G.play)draw();else lobby();
+  toast('Player removed. The game remains paused.');
 }
 function hostDisconnected(peerId){
   if(NET.role!=='host'){NET.pending.delete(peerId);return}
@@ -873,11 +912,14 @@ function hostDisconnected(peerId){
   if(profile){
     const index=G.p.findIndex(p=>p.netId===profile.id);
     const player=G.p[index];
-    if(player){player.connected=false;player.isBot=true}
+    if(player){player.connected=false;player.isBot=false}
     NET.connections.delete(profile.id);
     if(!NET.connections.size){clearInterval(NET.pingIv);NET.pingIv=null}
     NET.pending.delete(peerId);
-    if(G.play&&!G.gameOver&&index===G.turn&&!G.paused){begin(true);toast(`${profile.name} disconnected; their turn is now automated.`);return}
+    if(G.play&&!G.gameOver&&player){
+      G.paused=true;stop();stopBgm();keep();draw();
+      showHostDisconnectDialog(profile.id,profile.name);return;
+    }
     if(!G.play&&!G.gameOver)G.readyIds=(G.readyIds||[]).filter(id=>id!==profile.id);
   }
   NET.pending.delete(peerId);
@@ -966,6 +1008,30 @@ async function copyText(text){
   try{await navigator.clipboard.writeText(text);toast('Copied to clipboard.')}
   catch(error){toast('Clipboard access is unavailable. Select and copy the code manually.')}
 }
+async function shareSignal(code,title){
+  if(!code)return toast('There is no invite code to share yet.');
+  if(typeof navigator.share!=='function')return copyText(code);
+  try{
+    await navigator.share({title,text:code});
+    toast('Choose Bluetooth or Nearby Share in the phone’s share menu.');
+  }catch(error){
+    if(error.name==='AbortError')return;
+    console.warn('System sharing is unavailable; copying the signal instead.',error);
+    await copyText(code);
+  }
+}
+async function pasteBluetoothCode(){
+  if(!navigator.clipboard?.readText)return toast('Copy the received Bluetooth invite, then paste it into the code box.');
+  try{
+    const text=(await navigator.clipboard.readText()).trim();
+    if(!text)return toast('Copy the received invite text first, then try again.');
+    const field=$('#signalCode');
+    if(!field)return toast('Open the invite-code field before pasting.');
+    field.value=text;useSignal();
+  }catch(error){
+    toast(error.name==='NotAllowedError'?'Clipboard access was denied. Copy the received invite and paste it into the code box.':'Could not read the received invite from the clipboard.');
+  }
+}
 function saveLanForm(){
   const ssid=$('#hotspotSsid'),password=$('#hotspotPassword'),wifi=$('#wifiQr');
   if(ssid)LANCFG.ssid=ssid.value.trim();
@@ -973,11 +1039,13 @@ function saveLanForm(){
   if(wifi)LANCFG.wifiQr=wifi.checked;
 }
 function profile(){
-  view(h('Your profile')+ct(av('Ikaw',14))+bx(row('Name',`<input id="nm" maxlength="10" value="${esc(P.name||'Ikaw')}">`))
-    +row(btn(P.aiAvatar?'New photo':'Photo bobblehead','photo','B'),btn('Outfit: '+OUTFITS[P.outfit|0],'outfit'))
+  const onboarding=!P.name;
+  view(h(onboarding?'Welcome to UNNO':'Your profile')+(onboarding?ct('Choose a name to continue. A picture is optional.'): '')+ct(av('Ikaw',14))+bx(row('Name',`<input id="nm" maxlength="10" value="${esc(P.name||'')}" autocomplete="nickname" required>`))
+    +row(btn(P.aiAvatar?'Take new photo':'Camera','cameraPhoto','B'),btn('Upload photo','photo','B'))
+    +btn('Outfit: '+OUTFITS[P.outfit|0],'outfit')
     +(P.aiAvatar?btn('Clear photo (use initials)','clearav'):'')
     +'Pick avatar color'+bx(`<div class="row" style="flex-wrap:wrap;justify-content:center">${AVATAR_COLORS.map(cl=>`<button type="button" class="sw-pick ${P.avColor===cl?'on':''}" style="background:${cl}" data-a="avc:${cl}" aria-label="Color"></button>`).join('')}</div>`)
-    +btn('Save profile','save','G')+btn('Back','profileBack'),'profile');
+    +btn(onboarding?'Continue':'Save profile','save','G')+(onboarding?'':btn('Back','profileBack')),'profile');
 }
 const opt=(l,v,a)=>tap(set(l,v),a),yn=v=>v?'ON':'OFF';
 function setup(){
@@ -1020,7 +1088,7 @@ function centerDeckHtml(n){
 function lobby(){
   keep();
   const host=NET.role!=='client',network=NET.role==='host';
-  const list=G.p.map((p,i)=>bx(row(playerAvatar(i,3),p.k||nm(i),i===0?ras(F.crown,18,'var(--Y)')+' Host':p.connected===false?'Offline bot':p.isBot?'Bot':''))).join('');
+  const list=G.p.map((p,i)=>bx(row(playerAvatar(i,3),p.k||nm(i),i===0?ras(F.crown,18,'var(--Y)')+' Host':p.connected===false?'Offline':p.isBot?'Bot':''))).join('');
   const seatsHtml=[0,...G.seat].map((i,j)=>{
     const[x,y]=spots()[j],movable=i!==0&&host;
     return seat(i,x,y,{note:i?'':`(${network?'host':'bottom'})`,a:movable?`data-m="${i}"`:''}).replace('class="p ','class="p '+(movable?'mv ':''));
@@ -1173,11 +1241,13 @@ function draw(){
   keep();
   const h_=G.p[0].h,big=h_.length>14&&!G.turn&&!G.hide,who_=G.turn?nm(G.turn)+"'s turn":'Your turn';
   const note=/WRONG|CAUGHT|FALSE|TIME|UNNO/.test(G.msg)?G.msg:G.stack?`Stack +${G.stack}: play +${G.last==4?4:'2 or +4'} or draw ${G.stack}`:'';
-  const timerOn=NET.role==='client'?G.rules?.timer:P.timer,timerVisible=timerOn&&(NET.role==='host'||!G.turn),pause=NET.role==='client'?'':`<span class="pause-btn" role="button" tabindex="0" data-a="pause" aria-label="Pause">||</span>`,turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><span>${timerVisible?`<b id="tm">${clock(G.left)}</b>`:''}${pause}</span></div>`;
+  const timerOn=NET.role==='client'?G.rules?.timer:P.timer,timerVisible=timerOn&&(NET.role==='host'||!G.turn),pause=NET.role==='client'?'':`<button type="button" class="pause-btn" data-a="pause" aria-label="Pause game">Pause</button>`,turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><span>${timerVisible?`<b id="tm">${clock(G.left)}</b>`:''}${pause}</span></div>`;
+  const offlineActions=NET.role==='host'&&hasDisconnectedPlayers()?row(btn('Reconnect player','invite','B'),btn('Manage offline player','manageOffline','R')):'';
+  const pauseNotice=G.paused?bn(NET.role==='host'?'Game paused. Reconnect or remove disconnected players before resuming.':'Host paused the game.')+offlineActions+(NET.role==='host'?btn('Resume game','resume','G'):''):'';
   const gear=ras((x,y)=>{const d=Math.hypot(x-16,y-16);return d>=5&&(d<=11||d<=15&&(Math.atan2(y-16,x-16)/Math.PI*4+8.25)%1<.5)},24,'currentColor');
   const menu=`<div class="fab">${on.chat?`<div class="col menu ${on.pop?'new':''}">${['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].map(t=>btn(t,'say:'+t)).join('')}<div class="bt gear" role="button" tabindex="0" data-a="settings" aria-label="Settings">${gear}</div></div>`:''}${btn('...','chat')}</div>`;
   on.pop=0;
-  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+(NET.role==='client'&&G.paused?bn('Host paused the game'): '')+clientConnectionStatus()+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn(on.arrange?'Done':'Arrange','handArrange'),btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R'))+clientReconnectButton(),'game');
+  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+pauseNotice+clientConnectionStatus()+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn(on.arrange?'Done':'Arrange','handArrange'),btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R'))+clientReconnectButton(),'game');
   A.querySelectorAll('.big4 path[stroke],.av.cur').forEach(e=>e.style.animationDelay=-(performance.now()%2400)+'ms');
 }
 
@@ -1326,20 +1396,109 @@ function startRematch(useLoser){
   else toGather();
 }
 const toGather=()=>loose('Gather the deck',18,shuffle);
-function settings(){if(at==='game'&&NET.role!=='client'){G.paused=1;netPublishState()}stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
+function settings(){if(at==='game'&&NET.role!=='client'){G.paused=1;keep();netPublishState()}stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
 
+function resumeGame(){
+  if(!G?.play||G.gameOver)return toast('There is no active game to resume.');
+  if(NET.role==='host'&&hasDisconnectedPlayers())return toast('Reconnect or remove each disconnected player before resuming.');
+  G.paused=0;keep();begin(true);
+}
+function returnFromSettings(){
+  if(NET.role==='client')return draw();
+  if(G?.play&&NET.role==='host'&&hasDisconnectedPlayers()){draw();return toast('Reconnect or remove disconnected players before resuming.')}
+  if(G?.play)return begin(!!G.paused);
+  hostReturn();
+}
 function pauseGame(){
   if(at!=='game')return;
-  G.paused=1;stop();stopBgm();netPublishState();
+  if(NET.role==='client')return toast('Only the host can pause the game.');
+  G.paused=1;stop();stopBgm();keep();netPublishState();
   const d=document.createElement('dialog');d.className='sheet';
   d.innerHTML=`<h3>Game Paused</h3><div class="col"><div class="bt G" id="pRes">Resume</div><div class="bt" id="pSet">Settings</div><div class="bt Y" id="pRe">Restart round</div><div class="bt R" id="pHome">Quit to Home</div></div>`;
-  d.querySelector('#pRes').onclick=()=>{d.close();begin(true)};
+  d.querySelector('#pRes').onclick=()=>{d.close();resumeGame()};
   d.querySelector('#pSet').onclick=()=>{d.close();settings()};
   d.querySelector('#pRe').onclick=()=>{d.close();act('again:0')};
   d.querySelector('#pHome').onclick=()=>{d.close();home()};
-  d.oncancel=e=>{e.preventDefault();d.close();begin(true)};
+  d.oncancel=e=>{e.preventDefault();d.close();resumeGame()};
   d.onclose=()=>d.remove();
   document.body.append(d);d.showModal();
+}
+function showSessionRecoveryDialog(){
+  const d=document.createElement('dialog');d.className='sheet';
+  const active=!!G?.play&&!G.gameOver;
+  d.innerHTML=`<h3>Saved session restored</h3><div class="col"><p>${active?'The game is paused and its latest state is saved on this phone. Reconnect or remove offline players before resuming.':'Your LAN room was restored. Create a fresh invite for offline players.'}</p>${active?'<div class="bt G" id="restoreResume">Resume game</div>':''}<div class="bt B" id="restoreInvite">Create reconnect invite</div><div class="bt" id="restoreKeep">Keep session open</div></div>`;
+  d.querySelector('#restoreResume')?.addEventListener('click',()=>{d.close();resumeGame()});
+  d.querySelector('#restoreInvite').onclick=()=>{d.close();createInvite()};
+  d.querySelector('#restoreKeep').onclick=()=>d.close();
+  d.oncancel=e=>{e.preventDefault();d.close()};
+  d.onclose=()=>d.remove();
+  document.body.append(d);d.showModal();
+}
+function showSoloRecoveryDialog(){
+  const d=document.createElement('dialog');d.className='sheet';
+  d.innerHTML='<h3>Saved game restored</h3><div class="col"><p>Your last game is paused and ready to continue.</p><div class="bt G" id="soloResume">Resume game</div><div class="bt" id="soloKeep">Keep paused</div></div>';
+  d.querySelector('#soloResume').onclick=()=>{d.close();resumeGame()};
+  d.querySelector('#soloKeep').onclick=()=>d.close();
+  d.oncancel=e=>{e.preventDefault();d.close()};
+  d.onclose=()=>d.remove();
+  document.body.append(d);d.showModal();
+}
+function restoreStartupSession(){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem('unnoG')||'null')}
+  catch(error){console.warn('Could not read the saved game state.',error)}
+  if(saved?.room&&saved.p?.[0]?.netId==='host'&&Array.isArray(saved.p)){
+    G=saved;NET.role='host';NET.room=G.room;NET.playerId='host';NET.connections.clear();NET.pending.clear();NET.disconnected=false;
+    G.p.forEach((player,i)=>{if(i>0&&player.netId&&player.netId!=='host'){player.connected=false;player.isBot=false}});
+    if(G.play&&!G.gameOver)G.paused=true;
+    stop();if(G.gameOver)remoteLoserScreen();else if(G.play)draw();else lobby();
+    if(!G.gameOver)showSessionRecoveryDialog();return true;
+  }
+  try{
+    const client=JSON.parse(localStorage.getItem('unnoClientSession')||'null');
+    if(client?.room&&/^[a-z0-9-]{8,80}$/i.test(client.playerId||'')){
+      NET.role='client';NET.room=client.room;NET.playerId=client.playerId;NET.disconnected=true;
+      joinRoomScreen();return true;
+    }
+  }catch(error){console.warn('Could not read the saved reconnect hint.',error)}
+  if(saved?.play&&!saved.room&&!saved.gameOver){
+    G=saved;NET.role='solo';G.paused=true;stop();draw();showSoloRecoveryDialog();return true;
+  }
+  return false;
+}
+function showCloseRoomDialog(){
+  const d=document.createElement('dialog');d.className='sheet';
+  d.innerHTML='<h3>Leave this room?</h3><div class="col"><p>The host session remains saved on this phone.</p><div class="bt G" id="roomStay">Keep room open</div><div class="bt R" id="roomLeave">Leave room</div></div>';
+  d.querySelector('#roomStay').onclick=()=>d.close();
+  d.querySelector('#roomLeave').onclick=()=>{d.close();home()};
+  d.oncancel=e=>{e.preventDefault();d.close()};
+  d.onclose=()=>d.remove();
+  document.body.append(d);d.showModal();
+}
+function appBack(fromSystem=false){
+  if(at==='game'){
+    if(NET.role==='client')return toast('Your progress is saved on the host. Reconnect to continue.');
+    if(G.paused)return toast('The game is paused. Resume it from the game controls when ready.');
+    return pauseGame();
+  }
+  if(at==='profile'){
+    if(!P.name)return toast('Enter your name to continue.');
+    return act('profileBack');
+  }
+  if(at==='settings')return returnFromSettings();
+  if(at==='lanScan'){const kind=scanKind;stopLanScanner();return kind==='answer'?hostReturn():joinRoomScreen()}
+  if(at==='lanInvite')return hostReturn();
+  if(at==='lanAnswer')return joinRoomScreen();
+  if(fromSystem&&NET.room)return toast('Your room is still open. Use the on-screen controls to continue.');
+  if(at==='lobby'&&NET.role==='host')return fromSystem?toast('Your room stays open. Use Pause to return to the saved game.'):showCloseRoomDialog();
+  if(at==='lanCreate'||at==='lanJoin'||at==='setup'||at==='saved')return home();
+  return home();
+}
+function installBackGuard(){
+  const pin=()=>history.pushState({unnoGuard:true},'',location.href);
+  try{pin();pin()}
+  catch(error){console.warn('Could not install the app back-button guard.',error)}
+  addEventListener('popstate',()=>{try{pin()}catch(error){console.warn('Could not restore the app back-button guard.',error)}appBack(true)});
 }
 
 // ==================== PWA UPDATES, INSTALL & ABOUT ====================
@@ -1396,16 +1555,29 @@ function act(a){
     new:()=>P.name?setup():profile(),
     res:()=>{
       G=on.saved;
-      if(G.room){NET.role='host';NET.room=G.room;NET.playerId='host';G.p.forEach(p=>{if(p.netId&&p.netId!=='host'){p.connected=false;p.isBot=true}});G.play?begin(true):hostReturn()}
-      else begin();
+      if(G.room){NET.role='host';NET.room=G.room;NET.playerId='host';G.p.forEach(p=>{if(p.netId&&p.netId!=='host'){p.connected=false;p.isBot=false}});if(G.play){G.paused=true;draw();showSessionRecoveryDialog()}else hostReturn()}
+      else begin(true);
     },
     prof:()=>{NET.profileReturn=at;profile()},
     photo:()=>$('#photoIn').click(),
+    cameraPhoto:()=>$('#cameraIn').click(),
+    pasteBluetooth:pasteBluetoothCode,
+    shareInvite:()=>shareSignal(NET.inviteCode,'UNNO room invite'),
+    shareAnswer:()=>shareSignal(NET.answerCode,'UNNO player reply'),
+    forgetReconnect:()=>{localStorage.removeItem('unnoClientSession');NET.role='solo';NET.room='';NET.playerId='';NET.disconnected=false;home()},
     outfit:async()=>{P.outfit=((P.outfit|0)+1)%4;if(rawSelfie){$('#aiLoadTxt').textContent='Updating outfit...';$('#aiLoad').hidden=false;try{P.aiAvatar=await makeBobblehead(rawSelfie,P.outfit);syncLocalLanAvatar()}catch(e){toast('Could not update bobblehead outfit.')}finally{$('#aiLoad').hidden=true}}keep();profile()},
     clearav:()=>{P.aiAvatar=null;P.figure=null;rawSelfie=null;syncLocalLanAvatar();keep();profile()},
     avc:()=>{P.name=$('#nm')?.value||P.name;P.avColor=v;keep();profile()},
-    profileBack:()=>NET.profileReturn==='lanCreate'?createRoomScreen():NET.profileReturn==='lanJoin'?joinRoomScreen():setup(),
-    save:()=>{P.name=$('#nm').value.replace(/[<>&"]/g,'').trim()||'Ikaw';keep();NET.profileReturn==='lanCreate'?createRoomScreen():NET.profileReturn==='lanJoin'?joinRoomScreen():setup()},
+    profileBack:()=>{if(!P.name)return toast('Enter your name to continue.');return NET.profileReturn==='lanCreate'?createRoomScreen():NET.profileReturn==='lanJoin'?joinRoomScreen():setup()},
+    save:()=>{
+      const name=($('#nm')?.value||'').replace(/[<>&"]/g,'').trim().slice(0,10);
+      if(!name){toast('Enter your name to continue.');$('#nm')?.focus();return}
+      const onboarding=!P.name;P.name=name;keep();
+      if(NET.profileReturn==='lanCreate')createRoomScreen();
+      else if(NET.profileReturn==='lanJoin')joinRoomScreen();
+      else if(onboarding){if(!restoreStartupSession())home()}
+      else setup();
+    },
     max:()=>{P.max=P.max%8+1;if(P.max<2)P.max=2;setup()},
     lanMode:()=>{saveLanForm();LANCFG.mode=v==='wifi'?'wifi':'hotspot';createRoomScreen()},
     lanmax:()=>{saveLanForm();P.max=P.max>=8?2:Math.max(2,P.max+1);createRoomScreen()},
@@ -1454,7 +1626,7 @@ function act(a){
     col:()=>play(0,G.wild,v),
     go:()=>{G.continue=null;begin()},
     again:()=>NET.role==='client'?clientAction('rematch',{useLoser:!!(+v&&(G.rules?.loser??P.loser))}):startRematch(!!(+v&&P.loser)),
-    settings,backg:()=>NET.role==='client'?draw():begin(G.paused),pause:()=>NET.role==='client'?toast('Only the host can pause the game.'):pauseGame,
+    settings,backg:returnFromSettings,pause:()=>NET.role==='client'?toast('Only the host can pause the game.'):pauseGame(),resume:resumeGame,manageOffline:()=>{const p=G.p.find((player,i)=>i>0&&player.netId&&!player.isBot&&player.connected===false);if(p)showHostDisconnectDialog(p.netId,p.k);else toast('No disconnected players to manage.')},appBack:()=>appBack(false),
     theme:()=>{flip('light');at=='settings'?settings():home()},
     sfx:()=>{flip('sfx');if(!P.sfx)stopBgm();at=='settings'?settings():home()},
     vib:()=>{flip('vib');settings()},
@@ -1508,7 +1680,8 @@ document.onpointerup=document.onpointercancel=e=>{
 A.onclick=e=>{if(at=='preview'&&e.target.closest('.bt:not([data-a])'))return toast('Coming in a future update!');let x=e.target.closest('[data-a]');if(x&&!dragged){if(!/^(draw|discard|unno|say|shake|p)\b/.test(x.dataset.a))snd([440],'triangle',.05,.09);act(x.dataset.a)}};
 A.onkeydown=e=>{if(e.key!='Enter')return;let x=e.target.closest('[data-id]');if(x&&at=='game')play(0,+x.dataset.id);else e.target.click()};
 addEventListener('devicemotion',e=>{if(Math.abs(e.acceleration?.x)>15)shake()});
-addEventListener('resize',()=>fit());document.fonts?.ready.then(fit);theme();home();
+addEventListener('resize',()=>fit());document.fonts?.ready.then(fit);
+installBackGuard();theme();if(!P.name)profile();else if(!restoreStartupSession())home();
 </script>
 <script src="lan.js"></script>
 </body></html>
