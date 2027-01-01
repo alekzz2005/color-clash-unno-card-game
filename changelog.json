@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.1.2",
+    "date": "Jan 1, 2027",
+    "changes": [
+      "Keep the turn timer's remaining time when resuming a paused game",
+      "Keep avatar callouts and their arrows visible on the top row",
+      "Center the winner-screen celebration and show the next placement dynamically",
+      "Shorten hand visibility controls to Hide and Peek"
+    ]
+  },
+  {
     "version": "1.1.1",
     "date": "Jan 1, 2027",
     "changes": [

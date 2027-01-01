@@ -74,6 +74,8 @@ textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:
 /* Quick callout speech bubble pointing to speaker */
 .bubble{position:absolute;bottom:100%;left:50%;translate:-50% -6px;background:var(--ln);color:var(--bg);padding:5px 8px;border-radius:8px;font-size:8px;white-space:nowrap;z-index:65;box-shadow:0 3px 0 #0006;pointer-events:none;animation:bubblePop .2s ease-out}
 .bubble::after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:6px solid transparent;border-top-color:var(--ln)}
+#app .tb .p[style*="top:0px"] .bubble{top:100%;bottom:auto;translate:-50% 6px}
+#app .tb .p[style*="top:0px"] .bubble::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ln)}
 #s1 .bubble{left:10%;translate:0 -6px}#s1 .bubble::after{left:22px;translate:0}
 #s3 .bubble,#s2 .bubble{left:auto;right:0;translate:0 -6px}#s3 .bubble::after,#s2 .bubble::after{left:auto;right:18px;translate:0}
 #s2 .bubble{left:50%;right:auto;translate:-50% -6px}#s2 .bubble::after{left:50%;right:auto;translate:-50% 0}
@@ -111,7 +113,7 @@ dialog.sheet>*{margin:8px 0}
 <div id="toast" class="bx" role="status" hidden></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const AVATAR_COLORS = ['#fde68a','#fed7aa','#fecdd3','#f5d0fe','#ddd6fe','#bfdbfe','#a7f3d0','#bbf7d0'];
@@ -510,8 +512,8 @@ function arrange(){
 }
 
 function start(){let i=G.draw.findIndex(x=>/^\d$/.test(x.v));G.pile=G.draw.splice(i,1);G.col=G.pile[0].k;G.stackCards=0;G.play=1;G.msg='You go first';begin()}
-function begin(){
-  stop();G.paused=0;G.left=P.timer;draw();
+function begin(resume=false){
+  stop();G.paused=0;if(!resume)G.left=P.timer;draw();
   if(P.bgm&&P.sfx&&!bgmIv)startBgm();
   if(G.stack>0&&!G.won.includes(G.turn)){
     if(G.turn===0)A.classList.add('nervous-screen');
@@ -564,7 +566,7 @@ function draw(){
   const gear=ras((x,y)=>{const d=Math.hypot(x-16,y-16);return d>=5&&(d<=11||d<=15&&(Math.atan2(y-16,x-16)/Math.PI*4+8.25)%1<.5)},24,'currentColor');
   const menu=`<div class="fab">${on.chat?`<div class="col menu ${on.pop?'new':''}">${['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].map(t=>btn(t,'say:'+t)).join('')}<div class="bt gear" role="button" tabindex="0" data-a="settings" aria-label="Settings">${gear}</div></div>`:''}${btn('...','chat')}</div>`;
   on.pop=0;
-  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn(G.hide?'Peek hand':'Hide hand','hide'),btn('Draw','draw'),btn('UNNO!','unno','R')),'game');
+  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R')),'game');
   A.querySelectorAll('.big4 path[stroke],.av.cur').forEach(e=>e.style.animationDelay=-(performance.now()%2400)+'ms');
 }
 
@@ -612,7 +614,7 @@ function play(i,id,col){
     G.won.push(i);snd([523,659,784,1046]);
     let over=G.p.length==2||G.p.length-G.won.length<2;
     if(over)return loser();
-    if(G.won.length==1){G.turn=nxt(i,skip?2:1);stop();keep();return view(`<div class="mid col ct">${art('#.#..#.# ..#..#.. #......#',8,'var(--Y)')}${h(nm(i)+' WINS!')}<div>${av(i?'':'Ikaw',14)}</div>${bn('Playing on for 2nd place / loser')}${btn('Continue','go','G')}</div>`)}
+    G.turn=nxt(i,skip?2:1);stop();keep();const place=G.won.length+1,suffix=place%100>=11&&place%100<=13?'th':({1:'st',2:'nd',3:'rd'}[place%10]||'th');return view(`<div class="mid col ct"><div class="ct">${art('#.#..#.# ..#..#.. #......#',8,'var(--Y)')}</div>${h(nm(i)+' WINS!')}<div>${av(i?'':'Ikaw',14)}</div>${bn(`Playing on for ${place}${suffix} place / loser`)}${btn('Continue','go','G')}</div>`)
   }
   G.turn=nxt(i,skip?2:1);if(!G.turn)buzz();
   begin();
@@ -644,18 +646,18 @@ function loser(){
 }
 function newGame(dealer){G={p:['Ikaw',...BOTS.slice(0,P.max-1)].map(k=>({k,h:[]})),seat:[...Array(P.max-1)].map((_,i)=>i+1),draw:deck(),pile:[],turn:0,dir:1,won:[],stack:0,stackCards:0,pend:null,sh:10,play:0,msg:'',dealer}}
 const toGather=()=>loose('Gather the deck',18,shuffle);
-function settings(){stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
+function settings(){if(at==='game')G.paused=1;stop();stopBgm();view(h('Settings')+opt('Theme',P.light?'Dark':'Light','theme')+opt('Sound effects',yn(P.sfx),'sfx')+opt('Background music',yn(P.bgm),'bgm')+opt('Vibration',yn(P.vib),'vib')+opt('Keep screen awake',yn(P.wake),'wk')+btn('Back','backg'),'settings')}
 
 function pauseGame(){
   if(at!=='game')return;
   G.paused=1;stop();stopBgm();
   const d=document.createElement('dialog');d.className='sheet';
   d.innerHTML=`<h3>Game Paused</h3><div class="col"><div class="bt G" id="pRes">Resume</div><div class="bt" id="pSet">Settings</div><div class="bt Y" id="pRe">Restart round</div><div class="bt R" id="pHome">Quit to Home</div></div>`;
-  d.querySelector('#pRes').onclick=()=>{d.close();begin()};
+  d.querySelector('#pRes').onclick=()=>{d.close();begin(true)};
   d.querySelector('#pSet').onclick=()=>{d.close();settings()};
   d.querySelector('#pRe').onclick=()=>{d.close();act('again:0')};
   d.querySelector('#pHome').onclick=()=>{d.close();home()};
-  d.oncancel=e=>{e.preventDefault();d.close();begin()};
+  d.oncancel=e=>{e.preventDefault();d.close();begin(true)};
   d.onclose=()=>d.remove();
   document.body.append(d);d.showModal();
 }
@@ -745,7 +747,7 @@ function act(a){
     col:()=>play(0,G.wild,v),
     go:begin,
     again:()=>{let d=+v&&P.loser?G.loser:0;newGame(d);if(d){G.p.forEach(p=>p.h=G.draw.splice(0,7));toast(nm(d)+' dealt');arrange()}else toGather()},
-    settings,backg:begin,pause:pauseGame,
+    settings,backg:()=>begin(G.paused),pause:pauseGame,
     theme:()=>{flip('light');at=='settings'?settings():home()},
     sfx:()=>{flip('sfx');if(!P.sfx)stopBgm();at=='settings'?settings():home()},
     vib:()=>{flip('vib');settings()},
