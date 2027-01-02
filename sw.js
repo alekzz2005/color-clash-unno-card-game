@@ -1,5 +1,5 @@
 // Raise VERSION (here and in index.html) and add to changelog.json on every release
-const VERSION = '1.2.9', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
+const VERSION = '1.3.0', APP = 'unno-' + VERSION, LIBS = 'unno-libs';
 const FILES = ['./', 'index.html', 'lan.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'huli-ka-balbon.svg', 'changelog.json', './vendor/zxing-wasm/LICENSE', './vendor/zxing-wasm/reader/index.js', './vendor/zxing-wasm/reader/zxing_reader.wasm'];
 const QR_LIBS = [
   'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'

@@ -18,7 +18,7 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .col{display:flex;flex-direction:column;gap:8px}.mid{margin:auto 0}.ct{text-align:center}
 .bn{font-size:9px;text-align:center;padding:7px;border:2px solid var(--Y);border-radius:8px}
 .c{width:66px;height:98px;border:4px solid #fff;border-radius:9px;box-shadow:0 0 0 1px #111,0 3px 6px #0006;position:relative;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;text-shadow:2px 2px 0 #111;will-change:transform}
-.ix{position:absolute;left:3px;top:3px;font-size:9px;line-height:1}.W.q{background:conic-gradient(var(--R) 25%,var(--B) 0 50%,var(--G) 0 75%,var(--Y) 0)}
+.ix{position:absolute;left:3px;top:3px;font-size:9px;line-height:1}.c.skip-reverse>svg{filter:drop-shadow(2px 2px 0 #111)}.c.skip-reverse .ix svg{filter:drop-shadow(1px 1px 0 #111)}.W.q{background:conic-gradient(var(--R) 25%,var(--B) 0 50%,var(--G) 0 75%,var(--Y) 0)}
 .back{background:repeating-conic-gradient(#2b2b55 0 25%,#34346a 0 50%) 0 0/8px 8px}.back.spectating{opacity:.45;filter:grayscale(1)}
 .back::after{content:"U";position:absolute;inset:32px 9px;background:var(--Y);color:#111;text-shadow:none;border-radius:6px;text-align:center;line-height:26px;font-family:P}
 .sm{width:15px;height:22px;border-width:1px;border-radius:3px;margin-right:-8px}.sm::after{display:none}
@@ -40,7 +40,7 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .big .fan{height:160px;padding:14px 0 0}
 .big .fan .c{width:88px;height:132px;margin-right:-54px;transform-origin:50% 120%;cursor:pointer;touch-action:none;transition:translate .2s}
 .big .fan .c:last-child{margin-right:0}.big .fan .c:hover{translate:0 -8px}.big .fan .c.sel{translate:0 -22px;outline:3px solid var(--Y)}
-.big .c .ix{font-size:18px;left:3px}.big .c .ix svg{width:26px;height:26px}.big .c>svg{width:56px;height:56px}.big .back::after{inset:46px 17px}
+.big .c .ix{font-size:18px;left:3px}.big .c.skip-reverse .ix{top:6px}.big .c .ix svg{width:26px;height:26px}.big .c>svg{width:56px;height:56px}.big .back::after{inset:46px 17px}
 .rows .fan+.fan{margin-top:-50px;position:relative}
 .pile{position:relative;flex:1;min-height:500px}.pile .c{position:absolute}.drop{position:absolute;left:calc(50% - 45px);top:calc(50% - 61px);width:90px;height:122px;border:3px dashed var(--Y);border-radius:12px}
 .drag,.deal{touch-action:none;cursor:grab}.got{color:var(--G)}
@@ -126,7 +126,7 @@ dialog.sheet>*{margin:8px 0}
 <div id="qrPhotoLoading" class="ct" role="status" aria-live="polite" aria-busy="false" hidden><div class="bx"><div class="ai-spinner" aria-hidden="true"></div><strong>Scanning QR photo...</strong></div></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.9';
+const VERSION = '1.3.0';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const REPORT_EMAIL = 'binagatanalexander2005@gmail.com';
@@ -161,6 +161,16 @@ const ras=(f,px,col='')=>{
 
 const who={Ikaw:1,Ben:1,Carla:1,Dodong:1,Ella:1,BOTBOT:1,Fe:'R',Gio:'B'};
 const $=s=>document.querySelector(s),A=$('#app'),BOTS=['Ben','Carla','Dodong','Ella','BOTBOT','Fe','Gio'],CN={R:'Red',B:'Blue',G:'Green',Y:'Yellow'};
+const BOT_PERSONALITIES={
+  Ben:{wildHoard:.95,stackAggression:.15,catchChance:.3,catchDelay:1450,turnDelay:1900,unoCallChance:.98},
+  Carla:{wildHoard:.1,stackAggression:.95,catchChance:.9,catchDelay:180,turnDelay:850,unoCallChance:.55},
+  Dodong:{wildHoard:.55,stackAggression:.65,catchChance:.98,catchDelay:120,turnDelay:1450,unoCallChance:.85},
+  Ella:{wildHoard:.85,stackAggression:.25,catchChance:.2,catchDelay:1600,turnDelay:2000,unoCallChance:.95},
+  BOTBOT:{wildHoard:.35,stackAggression:.7,catchChance:.5,catchDelay:700,turnDelay:2200,unoCallChance:.65},
+  Fe:{wildHoard:.75,stackAggression:.4,catchChance:.6,catchDelay:900,turnDelay:1250,unoCallChance:.82},
+  Gio:{wildHoard:.25,stackAggression:.85,catchChance:.82,catchDelay:300,turnDelay:950,unoCallChance:.6}
+};
+function botPersonality(i){return BOT_PERSONALITIES[G.p[i]?.k]||BOT_PERSONALITIES.BOTBOT}
 let P={name:'',col:'Y',avColor:'#fde68a',aiAvatar:null,figure:null,outfit:0,av:0,max:4,stack:1,timer:30,out:'Auto-draw',inu:1,loser:1,sfx:1,bgm:1,vib:1,wake:1,light:0};
 try{Object.assign(P,JSON.parse(localStorage.unnoP))}catch(e){}
 try{
@@ -426,7 +436,7 @@ function playerAvatar(i,size=4){
   if(p?.aiAvatar)return `<div class="av" style="width:${z}px;height:${z}px;background:${color}"><img src="${esc(p.aiAvatar)}" alt="${esc(p.k||'Player')}"></div>`;
   return `<div class="av" style="width:${z}px;height:${z}px;background:${color};color:#1e293b;font-family:P;font-size:${Math.max(10,z*.38)|0}px">${esc(initial(p?.avatarId||p?.k))}</div>`;
 }
-const c=(k,v,st='',cls='')=>{const col=k[0]=='W'?'#222':'var(--'+k[0]+')',key=k=='W'&&v=='W'?'Wild':v,sym=F[key];return `<div class="c ${cls}" style="background:${col};${st}"><span class="ix">${v=='Skip'||v=='Rev'?ras(F[v],15,'#fff'):v=='W'?ras(F.Wild,15):v}</span>${sym?ras(sym,44,'#fff'):v}</div>`};
+const c=(k,v,st='',cls='')=>{const col=k[0]=='W'?'#222':'var(--'+k[0]+')',key=k=='W'&&v=='W'?'Wild':v,sym=F[key],symbolClass=v=='Skip'||v=='Rev'?' skip-reverse':'';return `<div class="c ${cls}${symbolClass}" style="background:${col};${st}"><span class="ix">${v=='Skip'||v=='Rev'?ras(F[v],15,'#fff'):v=='W'?ras(F.Wild,15):v}</span>${sym?ras(sym,44,'#fff'):v}</div>`};
 const back=(st='',k='')=>`<div class="c back ${k}" style="${st}"></div>`;
 const bt=(t,k='')=>`<div class="bt ${k}">${t}</div>`,bx=t=>`<div class="bx">${t}</div>`,row=(...a)=>`<div class="row">${a.join('')}</div>`,col=t=>`<div class="col">${t}</div>`,ct=t=>`<div class="ct">${t}</div>`,bn=t=>`<div class="bn">${t}</div>`,h=t=>`<h3>${t}</h3>`;
 const set=(a,b)=>bx(row(a,`<b>${b}</b>`));
@@ -1261,7 +1271,7 @@ function begin(resume=false){
     sndHeartbeat();
     HB=setInterval(()=>{if(at==='game'&&G.stack>0&&!G.paused)sndHeartbeat()},1150);
   }
-  if(G.turn&&NET.role!=='client'&&(NET.role!=='host'||G.p[G.turn].isBot))T=setTimeout(bot,1600);
+  if(G.turn&&NET.role!=='client'&&(NET.role!=='host'||G.p[G.turn].isBot))T=setTimeout(bot,botPersonality(G.turn).turnDelay);
   if(P.timer&&(NET.role==='host'||NET.role==='solo'&&!G.turn))TI=setInterval(()=>{
     if(at!='game'||G.paused)return;
     if(--G.left<=0){
@@ -1391,7 +1401,7 @@ function play(i,id,col){
     if(!P.stack){let v=nxt(i);fxTarget=v;give(v,G.stack);G.stack=0;G.stackCards=0;skip=true}
     else fxTarget=nxt(i);
   }
-  if(p.h.length==1){G.pend=i;if(p.isBot&&Math.random()<.7){G.pend=null;G.msg=nm(i)+': UNNO!';snd([523,659,784]);showBubble(i,'UNNO!')}}
+  if(p.h.length==1){G.pend=i;if(p.isBot&&Math.random()<botPersonality(i).unoCallChance){G.pend=null;G.msg=nm(i)+': UNNO!';snd([523,659,784]);showBubble(i,'UNNO!')}}
   if(!p.h.length){
     G.won.push(i);snd([523,659,784,1046]);
     let over=G.p.length==2||G.p.length-G.won.length<2;
@@ -1438,10 +1448,25 @@ function callUno(i){
 function bot(){
   let i=G.turn;if(at!='game'){if(at=='settings')T=setTimeout(bot,1000);return}
   if(NET.role==='host'&&!G.p[i].isBot)return;
-  if(G.pend!=null&&G.pend!=i&&Math.random()<.5)caught(i);
+  const personality=botPersonality(i);
+  if(G.pend!=null&&G.pend!=i&&Math.random()<personality.catchChance){
+    T=setTimeout(()=>{
+      if(at!=='game'||G.turn!==i)return;
+      if(G.pend!=null&&G.pend!==i)caught(i);
+      botPlay(i,personality);
+    },personality.catchDelay);
+    return;
+  }
+  botPlay(i,personality);
+}
+function botPlay(i,personality){
+  if(at!=='game'||G.turn!==i)return;
   let a=G.p[i].h,ok=a.filter(legal);
   if(!ok.length)return take(i);
-  let x=ok.find(y=>y.k!='W')||ok[0];
+  let choices=ok,stacks=ok.filter(y=>y.v[0]==='+');
+  if(stacks.length&&Math.random()<personality.stackAggression)choices=stacks;
+  else{const colored=ok.filter(y=>y.k!='W');if(colored.length&&Math.random()<personality.wildHoard)choices=colored}
+  let x=choices[Math.random()*choices.length|0];
   play(i,x.id,x.k=='W'?Object.keys(CN).sort((m,n)=>a.filter(y=>y.k==n).length-a.filter(y=>y.k==m).length)[0]:0);
 }
 function winnerScreen(i){
@@ -1466,7 +1491,7 @@ function newGame(dealer){
     if(LANCFG.fillBots)while(players.length<P.max){const name=BOTS[(players.length-1)%BOTS.length];players.push({k:name,h:[],isBot:true,avatarId:initial(name)})}
     for(let i=1;i<players.length;i++)if(!seat.includes(i))seat.push(i);
   }else{
-    players=['Ikaw',...BOTS.slice(0,P.max-1)].map(k=>({k,h:[]}));
+    players=['Ikaw',...BOTS.slice(0,P.max-1)].map((k,i)=>({k,h:[],isBot:i>0}));
     seat=[...Array(P.max-1)].map((_,i)=>i+1);
   }
   G={p:players,seat,draw:deck(),pile:[],turn:0,dir:1,won:[],stack:0,stackCards:0,pend:null,sh:10,play:0,msg:'',dealer,room:NET.role==='host'?NET.room:undefined,gameOver:false,continue:null};
