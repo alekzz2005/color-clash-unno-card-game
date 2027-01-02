@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.2.8",
+    "date": "Jan 2, 2027",
+    "changes": [
+      "Matched Skip and Reverse symbol shadows to other card ranks and restored full card hit targets for dragging"
+    ]
+  },
+  {
     "version": "1.2.7",
     "date": "Jan 2, 2027",
     "changes": [
