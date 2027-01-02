@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.2.9",
+    "date": "Jan 2, 2027",
+    "changes": [
+      "Expire inactive LAN reconnect sessions after 24 hours and clear them when leaving the room",
+      "Restored the original Skip and Reverse card rendering"
+    ]
+  },
+  {
     "version": "1.2.8",
     "date": "Jan 2, 2027",
     "changes": [
