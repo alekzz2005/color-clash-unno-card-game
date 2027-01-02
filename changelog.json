@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.2.7",
+    "date": "Jan 2, 2027",
+    "changes": [
+      "Added an UNNO! catch animation from the player calling it to the player who missed calling",
+      "Added shadows to Skip and Reverse card symbols",
+      "Removed game actions and UNNO! callouts for eliminated players who are spectating"
+    ]
+  },
+  {
     "version": "1.2.6",
     "date": "Jan 2, 2027",
     "changes": [

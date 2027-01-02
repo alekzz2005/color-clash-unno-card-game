@@ -18,8 +18,8 @@ h1{font-size:30px}h2{font-size:10px;margin:0 0 14px}h3{font-size:11px;text-align
 .col{display:flex;flex-direction:column;gap:8px}.mid{margin:auto 0}.ct{text-align:center}
 .bn{font-size:9px;text-align:center;padding:7px;border:2px solid var(--Y);border-radius:8px}
 .c{width:66px;height:98px;border:4px solid #fff;border-radius:9px;box-shadow:0 0 0 1px #111,0 3px 6px #0006;position:relative;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;text-shadow:2px 2px 0 #111;will-change:transform}
-.ix{position:absolute;left:3px;top:3px;font-size:9px;line-height:1}.W.q{background:conic-gradient(var(--R) 25%,var(--B) 0 50%,var(--G) 0 75%,var(--Y) 0)}
-.back{background:repeating-conic-gradient(#2b2b55 0 25%,#34346a 0 50%) 0 0/8px 8px}
+.ix{position:absolute;left:3px;top:3px;font-size:9px;line-height:1}.c.symbol-shadow svg{filter:drop-shadow(2px 2px 1px #111)}.W.q{background:conic-gradient(var(--R) 25%,var(--B) 0 50%,var(--G) 0 75%,var(--Y) 0)}
+.back{background:repeating-conic-gradient(#2b2b55 0 25%,#34346a 0 50%) 0 0/8px 8px}.back.spectating{opacity:.45;filter:grayscale(1)}
 .back::after{content:"U";position:absolute;inset:32px 9px;background:var(--Y);color:#111;text-shadow:none;border-radius:6px;text-align:center;line-height:26px;font-family:P}
 .sm{width:15px;height:22px;border-width:1px;border-radius:3px;margin-right:-8px}.sm::after{display:none}
 .fan{display:flex;justify-content:center;height:124px;padding:10px 26px 0 0;flex:none}.fan .c{margin-right:-26px;justify-content:center;transform-origin:50% 160%}
@@ -72,7 +72,7 @@ textarea.bx{width:100%;font:inherit;color:var(--tx);background:var(--bg);resize:
 .deck-left{position:absolute;bottom:-18px;left:50%;translate:-50%;font-size:8px;white-space:nowrap;background:var(--pn);padding:2px 6px;border-radius:6px;border:1px solid var(--ln)}
 
 /* Flying special card symbol & impact */
-.fx-sym{position:absolute;z-index:95;pointer-events:none;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#111c;border:3px solid #fff;box-shadow:0 0 20px var(--Y)}
+.fx-sym{position:absolute;z-index:95;pointer-events:none;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#111c;border:3px solid #fff;box-shadow:0 0 20px var(--Y)}.fx-sym b{font:8px P,monospace;text-shadow:1px 1px #000}
 @keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) rotate(-4deg)}75%{transform:translateX(6px) rotate(4deg)}}
 .p.hit-fx{animation:hitShake .38s ease-in-out}
 
@@ -126,7 +126,7 @@ dialog.sheet>*{margin:8px 0}
 <div id="qrPhotoLoading" class="ct" role="status" aria-live="polite" aria-busy="false" hidden><div class="bx"><div class="ai-spinner" aria-hidden="true"></div><strong>Scanning QR photo...</strong></div></div>
 <div id="aiLoad" hidden><div class="bx ct" style="max-width:290px"><div class="ai-spinner" aria-hidden="true"></div><h3 id="aiLoadTxt">Making your bobblehead...</h3><p style="margin-top:8px;font-size:13px">First time downloads the on-device cutout tool.</p></div></div>
 <script>
-const VERSION = '1.2.6';
+const VERSION = '1.2.7';
 const CREATOR_PORTFOLIO = 'https://alexander-jr-binagatan-portfolio.vercel.app/';
 const CREATOR_FB = 'https://www.facebook.com/a.lekzz.jr/';
 const REPORT_EMAIL = 'binagatanalexander2005@gmail.com';
@@ -354,6 +354,9 @@ function playClientEffect(effect,indexById){
     const sourceIndex=indexById.get(effect.playerId),source=$('#s'+sourceIndex),discard=A.querySelector('.hit .c.top-card');
     if(source&&discard)fly(source,discard,c(effect.cardColor||'Y',effect.cardValue||'?'));
     if(targetIndex!=null&&effect.special&&discard)setTimeout(()=>flySymbol(discard,targetIndex,effect.special,effect.color),220);
+  }else if(effect.type==='unoCatch'&&targetIndex!=null){
+    const sourceIndex=indexById.get(effect.playerId),source=$('#s'+sourceIndex);
+    if(source)flySymbol(source,targetIndex,'UNNO!','R');
   }else if(effect.type==='draw'&&targetIndex!=null){
     const source=A.querySelector('.deck-stack')||A.querySelector('[data-a="draw"]'),target=$('#s'+targetIndex),count=Math.min(8,effect.count||1);
     if(source&&target)for(let i=0;i<count;i++)setTimeout(()=>fly(source,target),i*45);
@@ -388,7 +391,7 @@ function playerAvatar(i,size=4){
   if(p?.aiAvatar)return `<div class="av" style="width:${z}px;height:${z}px;background:${color}"><img src="${esc(p.aiAvatar)}" alt="${esc(p.k||'Player')}"></div>`;
   return `<div class="av" style="width:${z}px;height:${z}px;background:${color};color:#1e293b;font-family:P;font-size:${Math.max(10,z*.38)|0}px">${esc(initial(p?.avatarId||p?.k))}</div>`;
 }
-const c=(k,v,st='',cls='')=>{const col=k[0]=='W'?'#222':'var(--'+k[0]+')',key=k=='W'&&v=='W'?'Wild':v,sym=F[key];return `<div class="c ${cls}" style="background:${col};${st}"><span class="ix">${v=='Skip'||v=='Rev'?ras(F[v],15,'#fff'):v=='W'?ras(F.Wild,15):v}</span>${sym?ras(sym,44,'#fff'):v}</div>`};
+const c=(k,v,st='',cls='')=>{const col=k[0]=='W'?'#222':'var(--'+k[0]+')',key=k=='W'&&v=='W'?'Wild':v,sym=F[key],shadow=v=='Skip'||v=='Rev'?' symbol-shadow':'';return `<div class="c ${cls}${shadow}" style="background:${col};${st}"><span class="ix">${v=='Skip'||v=='Rev'?ras(F[v],15,'#fff'):v=='W'?ras(F.Wild,15):v}</span>${sym?ras(sym,44,'#fff'):v}</div>`};
 const back=(st='',k='')=>`<div class="c back ${k}" style="${st}"></div>`;
 const bt=(t,k='')=>`<div class="bt ${k}">${t}</div>`,bx=t=>`<div class="bx">${t}</div>`,row=(...a)=>`<div class="row">${a.join('')}</div>`,col=t=>`<div class="col">${t}</div>`,ct=t=>`<div class="ct">${t}</div>`,bn=t=>`<div class="bn">${t}</div>`,h=t=>`<h3>${t}</h3>`;
 const set=(a,b)=>bx(row(a,`<b>${b}</b>`));
@@ -1008,6 +1011,9 @@ function hostMessage(peerId,message){
     return;
   }
   if(G.paused){netSend(NET.connections.get(id)?.channel,{type:'error',text:'The host has paused the game.'});return}
+  if(G.won.includes(i)&&['play','draw','uno'].includes(message.action)){
+    netSend(NET.connections.get(id)?.channel,{type:'error',text:'You are out and spectating.'});return;
+  }
   if(['play','draw'].includes(message.action)&&(!G.play||G.gameOver||at!=='game')){
     netSend(NET.connections.get(id)?.channel,{type:'error',text:'The host is not accepting moves right now.'});return;
   }
@@ -1021,6 +1027,9 @@ function hostMessage(peerId,message){
   else if(message.action==='uno'){
     if(G.play&&!G.gameOver&&at==='game')callUno(i);
   }else if(message.action==='chat'&&['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].includes(message.text)){
+    if(message.text==='UNNO!'&&G.won.includes(i)){
+      netSend(NET.connections.get(id)?.channel,{type:'error',text:'You are out and spectating.'});return;
+    }
     showBubble(i,message.text);netPublishState();
   }else if(message.action==='rematch'&&G.gameOver){
     startRematch(!!message.useLoser);
@@ -1255,20 +1264,23 @@ function board(){
   const arc=(j,k)=>{const a=mid(j),b=mid(k),gap=(k-j+n)%n,t=Math.PI/2+(j+gap/2)*2*Math.PI/n,q=[166+190*Math.cos(t),165+200*Math.sin(t)],at_=(u,v)=>[0,1].map(z=>((1-u)*(1-v)*a[z]+((1-u)*v+u*(1-v))*q[z]+u*v*b[z]).toFixed(0)),m=gap>1?.2:.27,s=at_(m,m),e=at_(1-m,1-m),c_=at_(m,1-m);return d?`M${e}Q${c_} ${s}`:`M${s}Q${c_} ${e}`};
   const four=[['M122 280Q52 278 48 204','M48 204Q52 278 122 280'],['M48 102Q54 32 118 24','M118 24Q54 32 48 102'],['M214 24Q278 32 284 102','M284 102Q278 32 214 24'],['M284 204Q280 278 210 280','M210 280Q280 278 284 204']];
   let beam='';const l=o.indexOf(G.lp);if(l>=0&&!G.won.includes(G.lp)){const[x,y]=mid(l),dx=x-203,dy=y-179,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L;beam=`<polygon points="${203+px*29},${179+py*29} ${203-px*29},${179-py*29} ${x-px*9},${y-py*9} ${x+px*9},${y+py*9}" fill="var(--B)" opacity=".4"/>`}
-  return `<div class="tb big4"><svg class="abs" width="332" height="345"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--Y)"/></marker></defs>${beam}${live.map((j,x)=>{const k=live[(x+1)%live.length];return `<path d="${n==4&&live.length==4?four[j][d]:arc(j,k)}" fill="none" stroke="var(--Y)" stroke-width="4" stroke-dasharray="9 5" marker-end="url(#ah)"/>`}).join('')}</svg>${o.map((i,j)=>{const isCur=G.turn===i,cls=(isCur?(G.stack>0?'heartbeat ':'cur '):'')+(G.lp===i&&!isCur?'last ':'');return seat(i,...S_[j],{k:cls.trim()})}).join('')}<div class="abs row" style="left:96px;top:130px">${tap(back(),'draw')}${renderDiscardStack()}</div></div>`;
+  const drawPile=G.won.includes(0)?back('','spectating'):tap(back(),'draw');
+  return `<div class="tb big4"><svg class="abs" width="332" height="345"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--Y)"/></marker></defs>${beam}${live.map((j,x)=>{const k=live[(x+1)%live.length];return `<path d="${n==4&&live.length==4?four[j][d]:arc(j,k)}" fill="none" stroke="var(--Y)" stroke-width="4" stroke-dasharray="9 5" marker-end="url(#ah)"/>`}).join('')}</svg>${o.map((i,j)=>{const isCur=G.turn===i,cls=(isCur?(G.stack>0?'heartbeat ':'cur '):'')+(G.lp===i&&!isCur?'last ':'');return seat(i,...S_[j],{k:cls.trim()})}).join('')}<div class="abs row" style="left:96px;top:130px">${drawPile}${renderDiscardStack()}</div></div>`;
 }
 
 function draw(){
   keep();
-  const h_=G.p[0].h,big=h_.length>14&&!G.turn&&!G.hide,who_=G.turn?nm(G.turn)+"'s turn":'Your turn';
+  const h_=G.p[0].h,spectating=G.won.includes(0),big=h_.length>14&&!G.turn&&!G.hide,who_=G.turn?nm(G.turn)+"'s turn":'Your turn';
   const note=/WRONG|CAUGHT|FALSE|TIME|UNNO/.test(G.msg)?G.msg:G.stack?`Stack +${G.stack}: play +${G.last==4?4:'2 or +4'} or draw ${G.stack}`:'';
   const timerOn=NET.role==='client'?G.rules?.timer:P.timer,timerVisible=timerOn&&(NET.role==='host'||!G.turn),pause=NET.role==='client'?'':`<button type="button" class="pause-btn" data-a="pause" aria-label="Pause game">Pause</button>`,turn=`<div class="turn ${G.turn?'':'me'} ${G.stack>0&&!G.turn?'stack-hot':''}"><b>${who_}${big?' · '+h_.length+' cards':''}</b><span>${timerVisible?`<b id="tm">${clock(G.left)}</b>`:''}${pause}</span></div>`;
   const offlineActions=NET.role==='host'&&hasDisconnectedPlayers()?row(btn('Reconnect player','invite','B'),btn('Manage offline player','manageOffline','R')):'';
   const pauseNotice=G.paused?bn(NET.role==='host'?'Game paused. Reconnect or remove disconnected players before resuming.':'Host paused the game.')+offlineActions+(NET.role==='host'?btn('Resume game','resume','G'):''):'';
   const gear=ras((x,y)=>{const d=Math.hypot(x-16,y-16);return d>=5&&(d<=11||d<=15&&(Math.atan2(y-16,x-16)/Math.PI*4+8.25)%1<.5)},24,'currentColor');
-  const menu=`<div class="fab">${on.chat?`<div class="col menu ${on.pop?'new':''}">${['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].map(t=>btn(t,'say:'+t)).join('')}<div class="bt gear" role="button" tabindex="0" data-a="settings" aria-label="Settings">${gear}</div></div>`:''}${btn('...','chat')}</div>`;
+  const callouts=['Sana All!','Aray ko!','Balik mo yan!','Huli Ka!','UNNO!'].filter(text=>!spectating||text!=='UNNO!');
+  const menu=`<div class="fab">${on.chat?`<div class="col menu ${on.pop?'new':''}">${callouts.map(t=>btn(t,'say:'+t)).join('')}<div class="bt gear" role="button" tabindex="0" data-a="settings" aria-label="Settings">${gear}</div></div>`:''}${btn('...','chat')}</div>`;
+  const controls=spectating?bn('You are out — spectating'):row(btn('Arrange','handArrange'),btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R'));
   on.pop=0;
-  view((big?`<div class="row" style="justify-content:center">${tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+pauseNotice+clientConnectionStatus()+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+row(btn('Arrange','handArrange'),btn(G.hide?'Peek':'Hide','hide'),btn('Draw','draw'),btn('UNNO!','unno','R'))+clientReconnectButton(),'game');
+  view((big?`<div class="row" style="justify-content:center">${spectating?back('','spectating'):tap(back(),'draw')}${renderDiscardStack()}</div>`:board())+turn+`<div class="bn ${note?'':'hide'}">${note||'&nbsp;'}</div>`+pauseNotice+clientConnectionStatus()+`<div class="mid">${hand(h_,G.hide)}</div>`+menu+controls+clientReconnectButton(),'game');
   A.querySelectorAll('.big4 path[stroke],.av.cur').forEach(e=>e.style.animationDelay=-(performance.now()%2400)+'ms');
 }
 
@@ -1282,6 +1294,7 @@ function openWildPicker(id){
   A.querySelector('.fab')?.remove();
 }
 function take(i){
+  if(G.won.includes(i))return toast('You are out and spectating.');
   if(NET.role==='client'){
     if(G.paused)return toast('The host has paused the game.');
     if(i!==0||G.turn!==0)return toast('Not your turn');
@@ -1306,6 +1319,7 @@ function take(i){
 
 function play(i,id,col){
   if(at!='game'&&at!='wild')return;
+  if(G.won.includes(i))return toast('You are out and spectating.');
   if(NET.role==='client'){
     if(G.paused)return toast('The host has paused the game.');
     if(i!==0||G.turn!==0)return toast('Not your turn');
@@ -1363,17 +1377,27 @@ function play(i,id,col){
   }
 }
 
-function caught(){let i=G.pend;give(i,1);G.pend=null;snd([200,150,100]);if(!i)buzz();G.msg=`CAUGHT: ${nm(i)} +1 card`;draw();showBubble(i,'Aray ko!');if(NET.role==='host')netPublishState()}
+function caught(catcher){
+  const target=G.pend;
+  if(target==null||!G.p[target]||!G.p[catcher]||G.won.includes(catcher))return;
+  const catcherId=netPlayerId(G.p[catcher],catcher),targetId=netPlayerId(G.p[target],target);
+  give(target,1);G.pend=null;snd([200,150,100]);if(!target)buzz();G.msg=`CAUGHT: ${nm(target)} +1 card`;draw();showBubble(target,'Aray ko!');
+  const source=$('#s'+catcher);
+  if(source)flySymbol(source,target,'UNNO!','R');
+  setNetEffect({type:'unoCatch',playerId:catcherId,targetId});
+  if(NET.role==='host')netPublishState();
+}
 function callUno(i){
+  if(G.won.includes(i))return toast('You are out and spectating.');
   if(G.pend===i){G.pend=null;G.msg=`${nm(i)} called UNNO!`;snd([523,659,784]);draw();showBubble(i,'UNNO!');if(NET.role==='host')netPublishState()}
-  else if(G.pend!=null)caught();
+  else if(G.pend!=null)caught(i);
   else if(!G.p.some((p,j)=>p.h.length===1&&!G.won.includes(j))){give(i,1);if(i===0)buzz();G.msg='FALSE CALL: +1 card';draw();if(NET.role==='host')netPublishState()}
   else toast('Too late, already called');
 }
 function bot(){
   let i=G.turn;if(at!='game'){if(at=='settings')T=setTimeout(bot,1000);return}
   if(NET.role==='host'&&!G.p[i].isBot)return;
-  if(G.pend!=null&&G.pend!=i&&Math.random()<.5)caught();
+  if(G.pend!=null&&G.pend!=i&&Math.random()<.5)caught(i);
   let a=G.p[i].h,ok=a.filter(legal);
   if(!ok.length)return take(i);
   let x=ok.find(y=>y.k!='W')||ok[0];
@@ -1637,12 +1661,12 @@ function act(a){
     start,
     lanReveal:()=>{if(NET.role==='client'){NET.handHidden=false;G.hide=false;clientDealScreen()}else arrange()},
     lanReady:start,
-    draw:()=>{if(G.turn||G.won.includes(0))return toast('Not your turn');take(0)},
+    draw:()=>{if(G.won.includes(0))return toast('You are out and spectating.');if(G.turn)return toast('Not your turn');take(0)},
     discard:()=>sel!=null&&play(0,sel),
     hide:()=>{G.hide=!G.hide;if(NET.role==='client')NET.handHidden=G.hide;draw()},
     chat:()=>{on.chat=!on.chat;on.pop=on.chat;draw()},
-    say:()=>{on.chat=0;draw();snd([660,880],'triangle',.09,.12);NET.role==='client'?clientAction('chat',{text:v}):(showBubble(0,v),netPublishState())},
-    unno:()=>NET.role==='client'?clientAction('uno'):callUno(0),
+    say:()=>{if(v==='UNNO!'&&G.won.includes(0))return toast('You are out and spectating.');on.chat=0;draw();snd([660,880],'triangle',.09,.12);NET.role==='client'?clientAction('chat',{text:v}):(showBubble(0,v),netPublishState())},
+    unno:()=>{if(G.won.includes(0))return toast('You are out and spectating.');NET.role==='client'?clientAction('uno'):callUno(0)},
     col:()=>play(0,G.wild,v),
     go:()=>{G.continue=null;begin()},
     again:()=>NET.role==='client'?clientAction('rematch',{useLoser:!!(+v&&(G.rules?.loser??P.loser))}):startRematch(!!(+v&&P.loser)),
